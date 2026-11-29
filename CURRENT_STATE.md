@@ -5908,3 +5908,10 @@ Kept current as tasks close (`/end-session` step 5). Each row: BR/UC/NSF/SCR id 
 - Clients updated: frontend yes, mobile yes
 - Commits/PRs: backend `503b1099` PR #119; frontend `6e2897f` huyhv-se180722/cryptopilot-frontend#3; mobile `4ed5500` huyhv-se180722/cryptopilot-mobile#1 (all into `develop`)
 - Open: SRS Appendix A, BR-54 and BR-58 text to be updated by the docs owner
+
+## 2026-11-30 - Demo wallet reset (PR #120 review round 2) and MSG65
+- Changed: one reset sets both demo wallets back to their grants and counts once (`POST /api/v1/paper/resets`, `GET /api/v1/paper/resets`; PRO 5, PREMIUM 10 per paid period from the last payment); new PAPER_RESET_NO_PAID_PERIOD -> MSG65 (409, argument: tier) for a paid plan granted without a payment; PAPER_RESET_OPEN_ORDERS / PAPER_RESET_OPEN_POSITIONS (409, MSG43, first argument the wallet), PAPER_RESET_LIMIT_REACHED (409, MSG27)
+- Migrations: V78 and V79 kept as first pushed (76e5487); V80 moves `wallet_reset` to per-wallet worth and adds `trading_journal.excluded_from_stats` for the records V79 closed (left out of the journal list, figures and learning data)
+- SRS v1.3: BR-68 reset rule (a90cca3), MSG65 row in Appendix A after MSG60 and BR-68 now names MSG65
+- Commits/PRs: backend `921063a2` PR #120; frontend `e478df9` huyhv-se180722/cryptopilot-frontend#4
+- Open: SRS Appendix A still lacks MSG61-MSG64 (see 2026-11-28); `specs/CryptoPilot_Report3_SRS.docx` in the backend repo is an older copy (MSG01-MSG56, no reset); mobile does not call the reset and has no MSG65 text
