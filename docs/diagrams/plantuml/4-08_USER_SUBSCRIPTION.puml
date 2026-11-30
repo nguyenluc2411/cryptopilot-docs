@@ -1,0 +1,17 @@
+@startuml USER_SUBSCRIPTION
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+[*] --> ACTIVE : NEW, RENEW or UPGRADE order paid\n/ unused value carried over (NSF-12, BR-55, BR-63)
+ACTIVE --> ACTIVE : 3 days before the end / reminder sent (NSF-14)
+ACTIVE --> ACTIVE : lower-tier payment\n/ turned into days of the plan held (D-147)
+ACTIVE --> REPLACED : RENEW or UPGRADE order paid\n/ a new ACTIVE subscription opens (BR-55, BR-63)
+ACTIVE --> EXPIRED : end time passed / limits of the new\neffective plan applied (NSF-14, BR-64)
+ACTIVE --> CANCELLED : ended by an administrator\n(allowed by the CHECK, no code path yet)
+REPLACED --> [*]
+EXPIRED --> [*]
+CANCELLED --> [*]
+@enduml

@@ -1,0 +1,7794 @@
+{
+ "version": 81,
+ "tables": {
+  "user_account": {
+   "cols": [
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "email",
+     "t": "varchar(255)",
+     "nn": true
+    },
+    {
+     "n": "password_hash",
+     "t": "varchar(255)",
+     "nn": true
+    },
+    {
+     "n": "role",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "account_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "email_verified_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "last_login_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "failed_login_count",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "locked_until",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "failed_password_change_count",
+     "t": "integer",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "user_id"
+   ],
+   "uk": [
+    "email"
+   ],
+   "enums": {
+    "role": [
+     "TRADER",
+     "ADMIN"
+    ],
+    "account_status": [
+     "ACTIVE",
+     "LOCKED",
+     "BANNED"
+    ]
+   }
+  },
+  "user_profile": {
+   "cols": [
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "display_name",
+     "t": "varchar(50)",
+     "nn": true
+    },
+    {
+     "n": "avatar_url",
+     "t": "varchar(500)",
+     "nn": false
+    },
+    {
+     "n": "default_capital",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "default_risk_percent",
+     "t": "numeric(6, 3)",
+     "nn": false
+    },
+    {
+     "n": "trading_style",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "notify_email",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "notify_push",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "risk_profile",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "bio",
+     "t": "varchar(300)",
+     "nn": false
+    },
+    {
+     "n": "website_url",
+     "t": "varchar(200)",
+     "nn": false
+    },
+    {
+     "n": "banner_url",
+     "t": "varchar(500)",
+     "nn": false
+    },
+    {
+     "n": "banner_public_id",
+     "t": "varchar(255)",
+     "nn": false
+    },
+    {
+     "n": "avatar_public_id",
+     "t": "varchar(255)",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "user_id"
+   ],
+   "uk": [],
+   "enums": {
+    "risk_profile": [
+     "CONSERVATIVE",
+     "BALANCED",
+     "AGGRESSIVE"
+    ],
+    "trading_style": [
+     "SCALPING",
+     "DAY",
+     "SWING",
+     "POSITION"
+    ]
+   }
+  },
+  "user_token": {
+   "cols": [
+    {
+     "n": "token_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "token_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "token_hash",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "expires_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "used_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "token_family_id",
+     "t": "uuid",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "token_id"
+   ],
+   "uk": [
+    "token_hash"
+   ],
+   "enums": {
+    "token_type": [
+     "EMAIL_VERIFICATION",
+     "PASSWORD_RESET",
+     "REFRESH"
+    ]
+   }
+  },
+  "user_device": {
+   "cols": [
+    {
+     "n": "device_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "fcm_token",
+     "t": "varchar(512)",
+     "nn": true
+    },
+    {
+     "n": "platform",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "is_active",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "last_seen_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "device_id"
+   ],
+   "uk": [
+    "fcm_token"
+   ],
+   "enums": {
+    "platform": [
+     "ANDROID",
+     "IOS"
+    ]
+   }
+  },
+  "coin": {
+   "cols": [
+    {
+     "n": "coin_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "symbol",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "coin_name",
+     "t": "varchar(100)",
+     "nn": true
+    },
+    {
+     "n": "logo_url",
+     "t": "varchar(500)",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "coin_id"
+   ],
+   "uk": [
+    "symbol"
+   ],
+   "enums": {}
+  },
+  "crypto_pair": {
+   "cols": [
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "base_coin_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "quote_coin_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "symbol",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "is_spot_enabled",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "is_futures_enabled",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "spot_tick_size",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_step_size",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "futures_tick_size",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "futures_step_size",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_min_notional",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "futures_min_notional",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "max_leverage",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "pair_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "display_order",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "spot_exchange_status",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "spot_exchange_status_raw",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "futures_exchange_status",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "futures_exchange_status_raw",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "last_synced_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "spot_min_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_max_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_min_qty",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_max_qty",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_market_min_qty",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_market_max_qty",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_market_step_size",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_apply_min_to_market",
+     "t": "boolean",
+     "nn": false
+    },
+    {
+     "n": "spot_max_notional",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_apply_max_to_market",
+     "t": "boolean",
+     "nn": false
+    },
+    {
+     "n": "spot_bid_multiplier_up",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_bid_multiplier_down",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_ask_multiplier_up",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_ask_multiplier_down",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "spot_min_trailing_above_delta",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "spot_max_trailing_above_delta",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "spot_min_trailing_below_delta",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "spot_max_trailing_below_delta",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "spot_max_num_orders",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "spot_max_num_algo_orders",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "futures_multiplier_up",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "futures_multiplier_down",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "futures_max_num_orders",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "futures_max_num_algo_orders",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "futures_min_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "futures_max_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "futures_min_qty",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "futures_max_qty",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "futures_market_min_qty",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "futures_market_max_qty",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "futures_market_step_size",
+     "t": "numeric(28, 12)",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "pair_id"
+   ],
+   "uk": [
+    "symbol"
+   ],
+   "enums": {
+    "futures_exchange_status": [
+     "TRADING",
+     "NOT_TRADING",
+     "DELISTED"
+    ],
+    "spot_exchange_status": [
+     "TRADING",
+     "NOT_TRADING",
+     "DELISTED"
+    ],
+    "pair_status": [
+     "ACTIVE",
+     "INACTIVE"
+    ]
+   }
+  },
+  "ohlcv": {
+   "cols": [
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "timeframe",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "open_time",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "close_time",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "open_price",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "high_price",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "low_price",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "close_price",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "base_volume",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "quote_volume",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "trade_count",
+     "t": "integer",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "pair_id",
+    "market_type",
+    "timeframe",
+    "open_time"
+   ],
+   "uk": [],
+   "enums": {
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ],
+    "timeframe": [
+     "15m",
+     "1h",
+     "4h",
+     "1d"
+    ]
+   }
+  },
+  "technical_indicator": {
+   "cols": [
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "timeframe",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "open_time",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "sma_20",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "ema_20",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "ema_50",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "ema_200",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "rsi_14",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "macd_line",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "macd_signal",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "macd_histogram",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "bb_upper",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "bb_middle",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "bb_lower",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "volume_sma_20",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "nearest_support",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "nearest_resistance",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "trend_score",
+     "t": "numeric(5, 2)",
+     "nn": false
+    },
+    {
+     "n": "momentum_score",
+     "t": "numeric(5, 2)",
+     "nn": false
+    },
+    {
+     "n": "volume_score",
+     "t": "numeric(5, 2)",
+     "nn": false
+    },
+    {
+     "n": "level_score",
+     "t": "numeric(5, 2)",
+     "nn": false
+    },
+    {
+     "n": "derivatives_score",
+     "t": "numeric(5, 2)",
+     "nn": false
+    },
+    {
+     "n": "score_version",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "calculated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "scored_side",
+     "t": "varchar(32)",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "pair_id",
+    "market_type",
+    "timeframe",
+    "open_time"
+   ],
+   "uk": [],
+   "enums": {
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ],
+    "scored_side": [
+     "LONG",
+     "SHORT"
+    ],
+    "timeframe": [
+     "15m",
+     "1h",
+     "4h",
+     "1d"
+    ]
+   }
+  },
+  "spot_market_data": {
+   "cols": [
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "snapshot_time",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "last_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "best_bid_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "best_ask_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "high_price_24h",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "low_price_24h",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "price_change_percent_24h",
+     "t": "numeric(28, 10)",
+     "nn": false
+    },
+    {
+     "n": "base_volume_24h",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "quote_volume_24h",
+     "t": "numeric(28, 12)",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "pair_id",
+    "snapshot_time"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "futures_market_data": {
+   "cols": [
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "snapshot_time",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "mark_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "index_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "funding_rate",
+     "t": "numeric(12, 8)",
+     "nn": false
+    },
+    {
+     "n": "next_funding_time",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "open_interest",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "open_interest_value",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "long_short_ratio",
+     "t": "numeric(12, 8)",
+     "nn": false
+    },
+    {
+     "n": "long_account_ratio",
+     "t": "numeric(12, 8)",
+     "nn": false
+    },
+    {
+     "n": "short_account_ratio",
+     "t": "numeric(12, 8)",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "pair_id",
+    "snapshot_time"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "leverage_bracket": {
+   "cols": [
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "bracket_no",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "notional_floor",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "notional_cap",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "max_leverage",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "maintenance_margin_rate",
+     "t": "numeric(12, 8)",
+     "nn": true
+    },
+    {
+     "n": "maintenance_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "updated_by",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "pair_id",
+    "bracket_no"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "watchlist": {
+   "cols": [
+    {
+     "n": "watchlist_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "label",
+     "t": "varchar(100)",
+     "nn": false
+    },
+    {
+     "n": "sort_order",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "note",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "added_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "watchlist_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "alert": {
+   "cols": [
+    {
+     "n": "alert_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "watchlist_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "alert_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "indicator_name",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "timeframe",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "condition_operator",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "threshold_value",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "trigger_mode",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "cooldown_minutes",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "notify_in_app",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "notify_email",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "notify_push",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "alert_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "trigger_count",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "last_triggered_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "expires_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "last_bar_open_time",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "last_evaluated_value",
+     "t": "numeric(28, 12)",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "alert_id"
+   ],
+   "uk": [],
+   "enums": {
+    "condition_operator": [
+     "CROSS_ABOVE",
+     "CROSS_BELOW",
+     "GREATER_THAN",
+     "LESS_THAN"
+    ],
+    "indicator_name": [
+     "RSI_14",
+     "MACD_CROSS",
+     "EMA_CROSS",
+     "FUNDING_RATE",
+     "OPEN_INTEREST_CHANGE"
+    ],
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ],
+    "alert_status": [
+     "ACTIVE",
+     "PAUSED",
+     "TRIGGERED",
+     "EXPIRED"
+    ],
+    "timeframe": [
+     "15m",
+     "1h",
+     "4h",
+     "1d"
+    ],
+    "trigger_mode": [
+     "ONCE",
+     "ONCE_PER_BAR",
+     "EVERY_TIME"
+    ],
+    "alert_type": [
+     "PRICE",
+     "INDICATOR"
+    ]
+   }
+  },
+  "notification": {
+   "cols": [
+    {
+     "n": "notification_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "alert_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "notification_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "title",
+     "t": "varchar(255)",
+     "nn": true
+    },
+    {
+     "n": "content",
+     "t": "text",
+     "nn": true
+    },
+    {
+     "n": "reference_type",
+     "t": "varchar(64)",
+     "nn": false
+    },
+    {
+     "n": "reference_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "sent_via_push",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "sent_via_email",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "is_read",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "read_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "source_key",
+     "t": "varchar(128)",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "notification_id"
+   ],
+   "uk": [
+    "source_key"
+   ],
+   "enums": {
+    "notification_type": [
+     "ALERT",
+     "PLAN",
+     "MODERATION",
+     "SUBSCRIPTION",
+     "COMMENT",
+     "SYSTEM",
+     "FOLLOW",
+     "MENTION",
+     "FUTURES",
+     "MARKET"
+    ]
+   }
+  },
+  "trading_strategy": {
+   "cols": [
+    {
+     "n": "strategy_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "strategy_code",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "strategy_name",
+     "t": "varchar(100)",
+     "nn": true
+    },
+    {
+     "n": "description",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "strategy_id"
+   ],
+   "uk": [
+    "strategy_code"
+   ],
+   "enums": {}
+  },
+  "trading_plan": {
+   "cols": [
+    {
+     "n": "plan_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "direction",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "entry_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "entry_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "stop_loss_price",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "take_profit_price",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "capital_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "risk_percent",
+     "t": "numeric(6, 3)",
+     "nn": true
+    },
+    {
+     "n": "leverage",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "margin_mode",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "position_quantity",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "notional_value",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "initial_margin",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "maintenance_margin_rate_used",
+     "t": "numeric(12, 8)",
+     "nn": false
+    },
+    {
+     "n": "risk_amount",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "reward_amount",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "risk_reward_ratio",
+     "t": "numeric(20, 8)",
+     "nn": false
+    },
+    {
+     "n": "estimated_liquidation_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "plan_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "plan_note",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "activated_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "expires_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "executed_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "cancelled_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "expired_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "fill_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "invalidated_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "invalidation_reason",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "invalidation_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "planned_entry_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "max_entry_deviation_r",
+     "t": "numeric(12, 8)",
+     "nn": false
+    },
+    {
+     "n": "fill_liquidity",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "analysis_timeframe",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "setup_score_at_plan",
+     "t": "numeric(5, 2)",
+     "nn": false
+    },
+    {
+     "n": "setup_score_preset",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "estimated_entry_fee",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "estimated_stop_loss_exit_fee",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "estimated_take_profit_exit_fee",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "estimated_slippage",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "loss_at_stop_loss",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "fee_share_of_risk",
+     "t": "numeric(20, 8)",
+     "nn": false
+    },
+    {
+     "n": "net_risk_reward_ratio",
+     "t": "numeric(20, 8)",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "plan_id"
+   ],
+   "uk": [],
+   "enums": {
+    "analysis_timeframe": [
+     "15m",
+     "1h",
+     "4h",
+     "1d"
+    ],
+    "direction": [
+     "LONG",
+     "SHORT"
+    ],
+    "entry_type": [
+     "LIMIT",
+     "MARKET",
+     "STOP"
+    ],
+    "fill_liquidity": [
+     "MAKER",
+     "TAKER"
+    ],
+    "invalidation_reason": [
+     "TAKE_PROFIT_REACHED",
+     "STOP_LOSS_REACHED",
+     "INVALIDATION_PRICE"
+    ],
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ],
+    "plan_status": [
+     "DRAFT",
+     "ACTIVE",
+     "EXECUTED",
+     "CANCELLED",
+     "EXPIRED",
+     "INVALIDATED"
+    ]
+   }
+  },
+  "trading_plan_warning": {
+   "cols": [
+    {
+     "n": "warning_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "plan_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "warning_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "severity",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "warning_message",
+     "t": "varchar(500)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "warning_id"
+   ],
+   "uk": [],
+   "enums": {
+    "severity": [
+     "INFO",
+     "WARNING",
+     "BLOCKING"
+    ],
+    "warning_type": [
+     "LOW_RR",
+     "HIGH_LEVERAGE",
+     "SL_BEYOND_LIQUIDATION",
+     "OVERSIZED_POSITION",
+     "INSUFFICIENT_CAPITAL",
+     "HIGH_FUNDING_RATE",
+     "WIDE_STOP_LOSS",
+     "TOTAL_OPEN_RISK",
+     "HIGH_FEE_SHARE"
+    ]
+   }
+  },
+  "trading_journal": {
+   "cols": [
+    {
+     "n": "journal_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "plan_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "strategy_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "source",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "direction",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "leverage",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "entry_price",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "stop_loss_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "take_profit_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "exit_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "quantity",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "entry_time",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "exit_time",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "close_reason",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "fee_amount",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "funding_fee_amount",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "realized_pnl",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "trade_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "setup_description",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "lessons_learned",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "mistakes",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "chart_image_url",
+     "t": "varchar(500)",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "planned_entry_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "entry_deviation_r",
+     "t": "numeric(20, 8)",
+     "nn": false
+    },
+    {
+     "n": "entry_liquidity",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "risk_amount",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "analysis_timeframe",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "setup_score_preset",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "setup_score_at_plan",
+     "t": "numeric(5, 2)",
+     "nn": false
+    },
+    {
+     "n": "setup_score_at_fill",
+     "t": "numeric(5, 2)",
+     "nn": false
+    },
+    {
+     "n": "setup_score_drop_warned",
+     "t": "boolean",
+     "nn": false
+    },
+    {
+     "n": "fill_indicators",
+     "t": "jsonb",
+     "nn": false
+    },
+    {
+     "n": "max_adverse_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "max_favorable_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "entry_fee_amount",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "liquidation_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "funding_incomplete",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "missing_funding_times",
+     "t": "timestamptz[]",
+     "nn": false
+    },
+    {
+     "n": "original_stop_loss_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "original_take_profit_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "stop_widened",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "level_change_count",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "chart_image_public_id",
+     "t": "varchar(255)",
+     "nn": false
+    },
+    {
+     "n": "paper_order_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "paper_position_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "exit_quantity",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "exit_notional",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "exit_realized_pnl",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "exit_fee_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "excluded_from_stats",
+     "t": "boolean",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "journal_id"
+   ],
+   "uk": [
+    "paper_order_id",
+    "paper_position_id",
+    "plan_id"
+   ],
+   "enums": {
+    "analysis_timeframe": [
+     "15m",
+     "1h",
+     "4h",
+     "1d"
+    ],
+    "close_reason": [
+     "TAKE_PROFIT",
+     "STOP_LOSS",
+     "MANUAL",
+     "LIQUIDATION"
+    ],
+    "direction": [
+     "LONG",
+     "SHORT"
+    ],
+    "entry_liquidity": [
+     "MAKER",
+     "TAKER"
+    ],
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ],
+    "source": [
+     "SIMULATED",
+     "MANUAL",
+     "DEMO_ORDER"
+    ],
+    "trade_status": [
+     "OPEN",
+     "CLOSED"
+    ]
+   }
+  },
+  "ai_conversation": {
+   "cols": [
+    {
+     "n": "conversation_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "conversation_title",
+     "t": "varchar(255)",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "deleted_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "topic",
+     "t": "varchar(16)",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "conversation_id"
+   ],
+   "uk": [],
+   "enums": {
+    "topic": [
+     "GENERAL",
+     "MARKET",
+     "MY_TRADING"
+    ]
+   }
+  },
+  "ai_message": {
+   "cols": [
+    {
+     "n": "message_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "conversation_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "sender_role",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "content",
+     "t": "text",
+     "nn": true
+    },
+    {
+     "n": "context_snapshot",
+     "t": "jsonb",
+     "nn": false
+    },
+    {
+     "n": "input_tokens",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "output_tokens",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "message_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "question_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "sources",
+     "t": "jsonb",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "message_id"
+   ],
+   "uk": [],
+   "enums": {
+    "sender_role": [
+     "USER",
+     "ASSISTANT"
+    ],
+    "message_status": [
+     "PENDING",
+     "COMPLETED",
+     "FAILED"
+    ]
+   }
+  },
+  "ai_configuration": {
+   "cols": [
+    {
+     "n": "config_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "updated_by",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "model_name",
+     "t": "varchar(100)",
+     "nn": true
+    },
+    {
+     "n": "system_prompt",
+     "t": "text",
+     "nn": true
+    },
+    {
+     "n": "temperature",
+     "t": "numeric(3, 2)",
+     "nn": true
+    },
+    {
+     "n": "max_output_tokens",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "is_active",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "disclaimer",
+     "t": "text",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "config_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "subscription_package": {
+   "cols": [
+    {
+     "n": "package_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "package_code",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "package_name",
+     "t": "varchar(100)",
+     "nn": true
+    },
+    {
+     "n": "price_amount",
+     "t": "numeric(18, 0)",
+     "nn": true
+    },
+    {
+     "n": "currency",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "duration_days",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "ai_daily_quota",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "can_post_video",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "is_active",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "tier",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "tier_rank",
+     "t": "smallint",
+     "nn": true
+    },
+    {
+     "n": "is_purchasable",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "futures_analysis",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "score_components",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "active_plan_max",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "watchlist_max",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "active_alert_max",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "indicator_alert",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "external_alert_channels",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "advanced_performance",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "news_ai_insight",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "ai_performance_context",
+     "t": "boolean",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "package_id"
+   ],
+   "uk": [
+    "package_code"
+   ],
+   "enums": {
+    "currency": [
+     "VND"
+    ],
+    "tier": [
+     "FREE",
+     "PRO",
+     "PREMIUM"
+    ]
+   }
+  },
+  "subscription_order": {
+   "cols": [
+    {
+     "n": "order_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "package_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "order_code",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "amount",
+     "t": "numeric(18, 0)",
+     "nn": true
+    },
+    {
+     "n": "currency",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "payment_gateway",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "order_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "gateway_transaction_no",
+     "t": "varchar(100)",
+     "nn": false
+    },
+    {
+     "n": "gateway_response_code",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "ipn_received_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "paid_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "expires_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "order_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "manual_handling",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "handled_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "handled_by",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "handling_note",
+     "t": "varchar(1000)",
+     "nn": false
+    },
+    {
+     "n": "gateway_payload",
+     "t": "jsonb",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "order_id"
+   ],
+   "uk": [
+    "order_code"
+   ],
+   "enums": {
+    "currency": [
+     "VND"
+    ],
+    "payment_gateway": [
+     "VNPAY",
+     "MOMO",
+     "SEPAY"
+    ],
+    "order_status": [
+     "PENDING",
+     "PAID",
+     "FAILED",
+     "EXPIRED"
+    ],
+    "order_type": [
+     "NEW",
+     "RENEW",
+     "UPGRADE"
+    ]
+   }
+  },
+  "user_subscription": {
+   "cols": [
+    {
+     "n": "subscription_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "order_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "start_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "end_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "subscription_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "value_vnd",
+     "t": "numeric(18, 0)",
+     "nn": true
+    },
+    {
+     "n": "carried_value_vnd",
+     "t": "numeric(18, 0)",
+     "nn": true
+    },
+    {
+     "n": "bonus_days",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "carried_from_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "reminded_at",
+     "t": "timestamptz",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "subscription_id"
+   ],
+   "uk": [
+    "carried_from_id",
+    "order_id"
+   ],
+   "enums": {
+    "subscription_status": [
+     "ACTIVE",
+     "EXPIRED",
+     "CANCELLED",
+     "REPLACED"
+    ]
+   }
+  },
+  "forum_post": {
+   "cols": [
+    {
+     "n": "post_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "author_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "post_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "title",
+     "t": "varchar(255)",
+     "nn": true
+    },
+    {
+     "n": "content",
+     "t": "text",
+     "nn": true
+    },
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "is_official",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "post_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "official_category",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "sentiment",
+     "t": "varchar(16)",
+     "nn": false
+    },
+    {
+     "n": "edited_at",
+     "t": "timestamptz",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "post_id"
+   ],
+   "uk": [],
+   "enums": {
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ],
+    "official_category": [
+     "ANNOUNCEMENT",
+     "PLATFORM_UPDATE",
+     "EDUCATION"
+    ],
+    "sentiment": [
+     "BULLISH",
+     "BEARISH"
+    ],
+    "post_status": [
+     "PUBLISHED",
+     "HIDDEN",
+     "DELETED"
+    ],
+    "post_type": [
+     "TEXT",
+     "VIDEO"
+    ]
+   }
+  },
+  "post_coin": {
+   "cols": [
+    {
+     "n": "post_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "coin_id",
+     "t": "uuid",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "post_id",
+    "coin_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "forum_comment": {
+   "cols": [
+    {
+     "n": "comment_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "post_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "author_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "parent_comment_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "content",
+     "t": "text",
+     "nn": true
+    },
+    {
+     "n": "comment_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "edited_at",
+     "t": "timestamptz",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "comment_id"
+   ],
+   "uk": [],
+   "enums": {
+    "comment_status": [
+     "PUBLISHED",
+     "HIDDEN",
+     "DELETED"
+    ]
+   }
+  },
+  "engagement": {
+   "cols": [
+    {
+     "n": "engagement_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "post_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "comment_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "action_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "engagement_id"
+   ],
+   "uk": [],
+   "enums": {
+    "action_type": [
+     "LIKE",
+     "SAVE",
+     "VIEW",
+     "BULLISH",
+     "BEARISH"
+    ]
+   }
+  },
+  "post_media": {
+   "cols": [
+    {
+     "n": "media_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "post_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "media_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "storage_public_id",
+     "t": "varchar(255)",
+     "nn": true
+    },
+    {
+     "n": "media_url",
+     "t": "varchar(1000)",
+     "nn": true
+    },
+    {
+     "n": "thumbnail_url",
+     "t": "varchar(1000)",
+     "nn": false
+    },
+    {
+     "n": "file_size_bytes",
+     "t": "bigint",
+     "nn": false
+    },
+    {
+     "n": "duration_seconds",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "width",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "height",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "processing_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "sort_order",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "media_id"
+   ],
+   "uk": [
+    "storage_public_id"
+   ],
+   "enums": {
+    "processing_status": [
+     "UPLOADING",
+     "READY",
+     "FAILED"
+    ],
+    "media_type": [
+     "IMAGE",
+     "VIDEO"
+    ]
+   }
+  },
+  "post_report": {
+   "cols": [
+    {
+     "n": "report_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "post_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "reporter_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "resolved_by",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "reason",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "description",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "report_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "resolution_action",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "resolved_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "comment_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "reported_content",
+     "t": "text",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "report_id"
+   ],
+   "uk": [],
+   "enums": {
+    "reason": [
+     "SPAM",
+     "SCAM",
+     "ABUSE",
+     "MISLEADING",
+     "OTHER"
+    ],
+    "resolution_action": [
+     "HIDE_POST",
+     "REMOVE_POST",
+     "HIDE_COMMENT",
+     "REMOVE_COMMENT",
+     "DISMISS",
+     "WARN_USER",
+     "BAN_USER"
+    ],
+    "report_status": [
+     "OPEN",
+     "REVIEWING",
+     "RESOLVED"
+    ]
+   }
+  },
+  "news_source": {
+   "cols": [
+    {
+     "n": "source_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "managed_by",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "source_name",
+     "t": "varchar(100)",
+     "nn": true
+    },
+    {
+     "n": "feed_url",
+     "t": "varchar(1000)",
+     "nn": true
+    },
+    {
+     "n": "source_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "crawl_interval_minutes",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "is_active",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "last_crawled_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "category_filter",
+     "t": "varchar(256)",
+     "nn": false
+    },
+    {
+     "n": "body_selector",
+     "t": "varchar(512)",
+     "nn": false
+    },
+    {
+     "n": "excluded_selectors",
+     "t": "varchar(1024)",
+     "nn": false
+    },
+    {
+     "n": "user_agent",
+     "t": "varchar(256)",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "source_id"
+   ],
+   "uk": [
+    "feed_url"
+   ],
+   "enums": {
+    "source_type": [
+     "RSS"
+    ]
+   }
+  },
+  "news_crawl_log": {
+   "cols": [
+    {
+     "n": "crawl_log_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "source_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "started_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "finished_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "crawl_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "articles_found",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "articles_inserted",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "error_message",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "crawl_log_id"
+   ],
+   "uk": [],
+   "enums": {
+    "crawl_status": [
+     "SUCCESS",
+     "PARTIAL",
+     "FAILED"
+    ]
+   }
+  },
+  "news_article": {
+   "cols": [
+    {
+     "n": "article_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "source_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "title",
+     "t": "varchar(500)",
+     "nn": true
+    },
+    {
+     "n": "original_url",
+     "t": "varchar(2048)",
+     "nn": true
+    },
+    {
+     "n": "url_hash",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "title_hash",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "excerpt",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "ai_summary",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "sentiment_label",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "published_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "collected_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "ai_title",
+     "t": "varchar(500)",
+     "nn": false
+    },
+    {
+     "n": "hidden_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "hidden_by",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "summary_attempts",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "summary_error",
+     "t": "varchar(500)",
+     "nn": false
+    },
+    {
+     "n": "summary_attempted_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "ai_body",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "image_url",
+     "t": "varchar(2048)",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "article_id"
+   ],
+   "uk": [
+    "url_hash"
+   ],
+   "enums": {
+    "sentiment_label": [
+     "BULLISH",
+     "NEUTRAL",
+     "BEARISH"
+    ]
+   }
+  },
+  "news_tag": {
+   "cols": [
+    {
+     "n": "tag_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "tag_name",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "tag_id"
+   ],
+   "uk": [
+    "tag_name"
+   ],
+   "enums": {}
+  },
+  "news_article_tag": {
+   "cols": [
+    {
+     "n": "article_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "tag_id",
+     "t": "uuid",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "article_id",
+    "tag_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "news_article_coin": {
+   "cols": [
+    {
+     "n": "article_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "coin_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "is_primary",
+     "t": "boolean",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "article_id",
+    "coin_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "system_setting": {
+   "cols": [
+    {
+     "n": "setting_key",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "setting_value",
+     "t": "varchar(500)",
+     "nn": true
+    },
+    {
+     "n": "value_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "description",
+     "t": "varchar(500)",
+     "nn": false
+    },
+    {
+     "n": "updated_by",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "setting_key"
+   ],
+   "uk": [],
+   "enums": {
+    "value_type": [
+     "INT",
+     "DECIMAL",
+     "BOOLEAN",
+     "STRING"
+    ]
+   }
+  },
+  "audit_log": {
+   "cols": [
+    {
+     "n": "audit_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "action_code",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "entity_type",
+     "t": "varchar(64)",
+     "nn": false
+    },
+    {
+     "n": "entity_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "old_value",
+     "t": "jsonb",
+     "nn": false
+    },
+    {
+     "n": "new_value",
+     "t": "jsonb",
+     "nn": false
+    },
+    {
+     "n": "ip_address",
+     "t": "varchar(45)",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "audit_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "event_publication": {
+   "cols": [
+    {
+     "n": "id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "listener_id",
+     "t": "text",
+     "nn": true
+    },
+    {
+     "n": "event_type",
+     "t": "text",
+     "nn": true
+    },
+    {
+     "n": "serialized_event",
+     "t": "text",
+     "nn": true
+    },
+    {
+     "n": "publication_date",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "completion_date",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "status",
+     "t": "text",
+     "nn": false
+    },
+    {
+     "n": "completion_attempts",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "last_resubmission_date",
+     "t": "timestamptz",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "funding_rate_history": {
+   "cols": [
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "funding_time",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "funding_rate",
+     "t": "numeric(12, 8)",
+     "nn": true
+    },
+    {
+     "n": "mark_price",
+     "t": "numeric(28, 12)",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "pair_id",
+    "funding_time"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "binance_ban": {
+   "cols": [
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "banned_until",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "reason",
+     "t": "varchar(500)",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "market_type"
+   ],
+   "uk": [],
+   "enums": {
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ]
+   }
+  },
+  "matching_watermark": {
+   "cols": [
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "last_candle_open_time",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "market_type",
+    "pair_id"
+   ],
+   "uk": [],
+   "enums": {
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ]
+   }
+  },
+  "dropped_backfill_gap": {
+   "cols": [
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "timeframe",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "gap_from",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "gap_to",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "symbol",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "failure_count",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "last_error",
+     "t": "varchar(500)",
+     "nn": true
+    },
+    {
+     "n": "dropped_at",
+     "t": "timestamptz",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "market_type",
+    "pair_id",
+    "timeframe",
+    "gap_from",
+    "gap_to"
+   ],
+   "uk": [],
+   "enums": {
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ]
+   }
+  },
+  "trading_journal_level_change": {
+   "cols": [
+    {
+     "n": "level_change_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "journal_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "changed_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "old_stop_loss_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "old_take_profit_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "new_stop_loss_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "new_take_profit_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "level_change_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "academy_topic": {
+   "cols": [
+    {
+     "n": "topic_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "slug",
+     "t": "varchar(80)",
+     "nn": true
+    },
+    {
+     "n": "name",
+     "t": "varchar(120)",
+     "nn": true
+    },
+    {
+     "n": "description",
+     "t": "varchar(500)",
+     "nn": true
+    },
+    {
+     "n": "sort_order",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "topic_id"
+   ],
+   "uk": [
+    "slug"
+   ],
+   "enums": {}
+  },
+  "academy_article": {
+   "cols": [
+    {
+     "n": "article_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "topic_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "slug",
+     "t": "varchar(120)",
+     "nn": true
+    },
+    {
+     "n": "title",
+     "t": "varchar(200)",
+     "nn": true
+    },
+    {
+     "n": "summary",
+     "t": "varchar(500)",
+     "nn": true
+    },
+    {
+     "n": "body",
+     "t": "text",
+     "nn": true
+    },
+    {
+     "n": "article_level",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "reading_minutes",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "article_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "sort_order",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "path_order",
+     "t": "integer",
+     "nn": false
+    },
+    {
+     "n": "app_link",
+     "t": "varchar(200)",
+     "nn": false
+    },
+    {
+     "n": "published_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_by",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "updated_by",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "cover_image_url",
+     "t": "varchar(500)",
+     "nn": false
+    },
+    {
+     "n": "cover_credit",
+     "t": "varchar(200)",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "article_id"
+   ],
+   "uk": [
+    "path_order",
+    "slug"
+   ],
+   "enums": {
+    "article_level": [
+     "BEGINNER",
+     "INTERMEDIATE",
+     "ADVANCED"
+    ],
+    "article_status": [
+     "DRAFT",
+     "PUBLISHED",
+     "HIDDEN"
+    ]
+   }
+  },
+  "academy_term": {
+   "cols": [
+    {
+     "n": "term_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "slug",
+     "t": "varchar(120)",
+     "nn": true
+    },
+    {
+     "n": "term",
+     "t": "varchar(120)",
+     "nn": true
+    },
+    {
+     "n": "definition",
+     "t": "varchar(1000)",
+     "nn": true
+    },
+    {
+     "n": "article_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "term_id"
+   ],
+   "uk": [
+    "slug"
+   ],
+   "enums": {}
+  },
+  "academy_progress": {
+   "cols": [
+    {
+     "n": "progress_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "article_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "progress_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "legacy_paper_account": {
+   "cols": [
+    {
+     "n": "account_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "position_mode",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "account_id"
+   ],
+   "uk": [
+    "user_id"
+   ],
+   "enums": {
+    "position_mode": [
+     "ONE_WAY",
+     "HEDGE"
+    ]
+   }
+  },
+  "legacy_paper_transfer": {
+   "cols": [
+    {
+     "n": "transfer_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "account_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "client_transfer_id",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "coin_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "from_wallet",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "to_wallet",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "transfer_id"
+   ],
+   "uk": [],
+   "enums": {
+    "from_wallet": [
+     "SPOT",
+     "FUTURES"
+    ],
+    "to_wallet": [
+     "SPOT",
+     "FUTURES"
+    ]
+   }
+  },
+  "wallet_balance": {
+   "cols": [
+    {
+     "n": "balance_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "wallet_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "coin_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "free_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "locked_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "cost_basis_amount",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "balance_id"
+   ],
+   "uk": [],
+   "enums": {
+    "wallet_type": [
+     "SPOT",
+     "FUTURES"
+    ]
+   }
+  },
+  "wallet_ledger_entry": {
+   "cols": [
+    {
+     "n": "entry_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "wallet_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "coin_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "entry_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "balance_after_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "ref_type",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "ref_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "client_transfer_id",
+     "t": "varchar(64)",
+     "nn": false
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "entry_id"
+   ],
+   "uk": [],
+   "enums": {
+    "entry_type": [
+     "INITIAL_GRANT",
+     "TRADE",
+     "FEE",
+     "REALIZED_PNL",
+     "FUNDING_FEE",
+     "TRANSFER",
+     "LIQUIDATION_FEE",
+     "INSURANCE_COVER",
+     "RESET"
+    ],
+    "ref_type": [
+     "ORDER",
+     "FILL",
+     "TRANSFER",
+     "USER",
+     "POSITION",
+     "FUNDING",
+     "RESET"
+    ],
+    "wallet_type": [
+     "SPOT",
+     "FUTURES"
+    ]
+   }
+  },
+  "order_list": {
+   "cols": [
+    {
+     "n": "list_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "list_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "list_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "list_client_order_id",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "list_id"
+   ],
+   "uk": [],
+   "enums": {
+    "list_status": [
+     "EXECUTING",
+     "ALL_DONE",
+     "REJECTED"
+    ],
+    "list_type": [
+     "OCO",
+     "OTO",
+     "OTOCO"
+    ],
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ]
+   }
+  },
+  "trade_order": {
+   "cols": [
+    {
+     "n": "order_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "client_order_id",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "list_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "side",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "position_side",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "order_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "time_in_force",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "limit_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "stop_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "working_type",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "trigger_condition",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "activation_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "callback_rate",
+     "t": "numeric(12, 8)",
+     "nn": false
+    },
+    {
+     "n": "trailing_extreme_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "orig_quantity",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "quote_order_amount",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "executed_quantity",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "cum_quote_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "avg_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "reduce_only",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "close_position",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "order_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "status_reason",
+     "t": "varchar(64)",
+     "nn": false
+    },
+    {
+     "n": "triggered_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "closed_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "activated_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "plan_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "good_till_date",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "self_trade_prevention_mode",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "parent_order_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "price_protect",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "amended_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "amend_count",
+     "t": "integer",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "order_id"
+   ],
+   "uk": [
+    "parent_order_id"
+   ],
+   "enums": {
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ],
+    "order_status": [
+     "NEW",
+     "PENDING_NEW",
+     "PARTIALLY_FILLED",
+     "FILLED",
+     "CANCELED",
+     "EXPIRED",
+     "REJECTED"
+    ],
+    "order_type": [
+     "MARKET",
+     "LIMIT",
+     "LIMIT_MAKER",
+     "STOP_LOSS",
+     "STOP_LOSS_LIMIT",
+     "TAKE_PROFIT",
+     "TAKE_PROFIT_LIMIT",
+     "STOP",
+     "STOP_MARKET",
+     "TAKE_PROFIT_MARKET",
+     "TRAILING_STOP_MARKET"
+    ],
+    "position_side": [
+     "BOTH",
+     "LONG",
+     "SHORT"
+    ],
+    "self_trade_prevention_mode": [
+     "NONE",
+     "EXPIRE_TAKER",
+     "EXPIRE_MAKER",
+     "EXPIRE_BOTH"
+    ],
+    "side": [
+     "BUY",
+     "SELL"
+    ],
+    "time_in_force": [
+     "GTC",
+     "IOC",
+     "FOK",
+     "GTX",
+     "GTD"
+    ],
+    "trigger_condition": [
+     "AT_OR_ABOVE",
+     "AT_OR_BELOW"
+    ],
+    "working_type": [
+     "LAST_PRICE",
+     "MARK_PRICE"
+    ]
+   }
+  },
+  "order_fill": {
+   "cols": [
+    {
+     "n": "fill_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "order_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "side",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "position_side",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "fill_price",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "fill_quantity",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "quote_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "fee_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "fee_coin_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "liquidity",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "realized_pnl_amount",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "fill_source",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "traded_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "quote_usdt_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "quote_usdt_price_source",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "position_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "source_time",
+     "t": "timestamptz",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "fill_id"
+   ],
+   "uk": [],
+   "enums": {
+    "fill_source": [
+     "LIVE",
+     "REPLAY"
+    ],
+    "liquidity": [
+     "MAKER",
+     "TAKER"
+    ],
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ],
+    "position_side": [
+     "BOTH",
+     "LONG",
+     "SHORT"
+    ],
+    "quote_usdt_price_source": [
+     "ONE",
+     "LIVE",
+     "CANDLE_1M",
+     "NONE"
+    ],
+    "side": [
+     "BUY",
+     "SELL"
+    ]
+   }
+  },
+  "equity_snapshot": {
+   "cols": [
+    {
+     "n": "snapshot_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "snapshot_date",
+     "t": "date",
+     "nn": true
+    },
+    {
+     "n": "spot_equity_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "futures_equity_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "total_equity_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "snapshot_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "order_matching_watermark": {
+   "cols": [
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "last_candle_open_time",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "last_mark_candle_open_time",
+     "t": "timestamptz",
+     "nn": false
+    }
+   ],
+   "pk": [
+    "market_type",
+    "pair_id"
+   ],
+   "uk": [],
+   "enums": {
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ]
+   }
+  },
+  "user_relation": {
+   "cols": [
+    {
+     "n": "relation_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "source_user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "target_user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "relation_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "relation_id"
+   ],
+   "uk": [],
+   "enums": {
+    "relation_type": [
+     "FOLLOW",
+     "BLOCK"
+    ]
+   }
+  },
+  "futures_account_config": {
+   "cols": [
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "dual_side_position",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "liquidating_since",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "user_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "futures_symbol_config": {
+   "cols": [
+    {
+     "n": "symbol_config_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "leverage",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "margin_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "symbol_config_id"
+   ],
+   "uk": [],
+   "enums": {
+    "margin_type": [
+     "CROSSED",
+     "ISOLATED"
+    ]
+   }
+  },
+  "futures_position": {
+   "cols": [
+    {
+     "n": "position_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "position_side",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "direction",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "margin_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "leverage",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "quantity",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "max_quantity",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "entry_price",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "close_avg_price",
+     "t": "numeric(28, 12)",
+     "nn": false
+    },
+    {
+     "n": "closed_quantity",
+     "t": "numeric(28, 12)",
+     "nn": true
+    },
+    {
+     "n": "isolated_wallet_amount",
+     "t": "numeric(28, 8)",
+     "nn": false
+    },
+    {
+     "n": "realized_pnl_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "commission_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "funding_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "liquidation_fee_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "position_status",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "close_reason",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "opened_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "closed_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "returned_to_cross_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "position_id"
+   ],
+   "uk": [],
+   "enums": {
+    "close_reason": [
+     "MANUAL",
+     "TAKE_PROFIT",
+     "STOP_LOSS",
+     "LIQUIDATION",
+     "REDUCE",
+     "SYSTEM"
+    ],
+    "direction": [
+     "LONG",
+     "SHORT"
+    ],
+    "margin_type": [
+     "CROSSED",
+     "ISOLATED"
+    ],
+    "position_side": [
+     "BOTH",
+     "LONG",
+     "SHORT"
+    ],
+    "position_status": [
+     "OPEN",
+     "CLOSED"
+    ]
+   }
+  },
+  "futures_margin_adjustment": {
+   "cols": [
+    {
+     "n": "adjustment_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "position_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "adjustment_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "iw_after_amount",
+     "t": "numeric(28, 8)",
+     "nn": true
+    },
+    {
+     "n": "ref_type",
+     "t": "varchar(32)",
+     "nn": false
+    },
+    {
+     "n": "ref_id",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "adjustment_id"
+   ],
+   "uk": [],
+   "enums": {
+    "ref_type": [
+     "FILL",
+     "LEDGER",
+     "FUNDING"
+    ],
+    "adjustment_type": [
+     "OPEN",
+     "INCREASE",
+     "MANUAL_ADD",
+     "MANUAL_REDUCE",
+     "RELEASE",
+     "LOSS_ABSORB",
+     "CLOSE",
+     "LIQUIDATION",
+     "FUNDING"
+    ]
+   }
+  },
+  "system_event": {
+   "cols": [
+    {
+     "n": "system_event_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "category",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "source",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "operation",
+     "t": "varchar(200)",
+     "nn": true
+    },
+    {
+     "n": "error_type",
+     "t": "varchar(200)",
+     "nn": true
+    },
+    {
+     "n": "message",
+     "t": "varchar(1000)",
+     "nn": false
+    },
+    {
+     "n": "reference",
+     "t": "varchar(64)",
+     "nn": false
+    },
+    {
+     "n": "fingerprint",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "occurrences",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "first_seen_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "last_seen_at",
+     "t": "timestamptz",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "system_event_id"
+   ],
+   "uk": [],
+   "enums": {
+    "category": [
+     "SYSTEM_ERROR",
+     "EXTERNAL_API_FAILURE"
+    ],
+    "source": [
+     "APPLICATION",
+     "SCHEDULED_JOB",
+     "BINANCE_REST",
+     "AI_SERVICE",
+     "MEDIA_STORAGE",
+     "NEWS_SOURCE",
+     "MAIL",
+     "COINPAPRIKA",
+     "FEAR_GREED"
+    ]
+   }
+  },
+  "verification_resend_attempt": {
+   "cols": [
+    {
+     "n": "attempt_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "address_hash",
+     "t": "varchar(64)",
+     "nn": true
+    },
+    {
+     "n": "requested_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "counts_toward_limit",
+     "t": "boolean",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "attempt_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "market_incident": {
+   "cols": [
+    {
+     "n": "market_incident_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "market_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "incident_kind",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "reason",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "last_live_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "paused_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "recovery_started_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "resumed_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "message",
+     "t": "varchar(500)",
+     "nn": false
+    },
+    {
+     "n": "expected_end_at",
+     "t": "timestamptz",
+     "nn": false
+    },
+    {
+     "n": "created_by",
+     "t": "uuid",
+     "nn": false
+    },
+    {
+     "n": "version",
+     "t": "int",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "market_incident_id"
+   ],
+   "uk": [],
+   "enums": {
+    "incident_kind": [
+     "OUTAGE",
+     "MAINTENANCE"
+    ],
+    "market_type": [
+     "SPOT",
+     "FUTURES"
+    ],
+    "reason": [
+     "STREAM_LOST",
+     "REST_UNAVAILABLE",
+     "RATE_LIMITED",
+     "IP_BANNED",
+     "MAINTENANCE"
+    ]
+   }
+  },
+  "chart_layout": {
+   "cols": [
+    {
+     "n": "layout_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "pair_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "seq_no",
+     "t": "integer",
+     "nn": true
+    },
+    {
+     "n": "layout_name",
+     "t": "varchar(60)",
+     "nn": false
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "layout_id"
+   ],
+   "uk": [],
+   "enums": {}
+  },
+  "chart_drawing": {
+   "cols": [
+    {
+     "n": "drawing_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "layout_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "drawing_type",
+     "t": "varchar(32)",
+     "nn": true
+    },
+    {
+     "n": "points",
+     "t": "jsonb",
+     "nn": true
+    },
+    {
+     "n": "style",
+     "t": "jsonb",
+     "nn": true
+    },
+    {
+     "n": "label_text",
+     "t": "varchar(500)",
+     "nn": false
+    },
+    {
+     "n": "is_locked",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "is_hidden",
+     "t": "boolean",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "drawing_id"
+   ],
+   "uk": [],
+   "enums": {
+    "drawing_type": [
+     "TREND_LINE",
+     "HORIZONTAL_LINE",
+     "HORIZONTAL_RAY",
+     "VERTICAL_LINE",
+     "RECTANGLE",
+     "FIB_RETRACEMENT",
+     "LONG_POSITION",
+     "SHORT_POSITION",
+     "TEXT",
+     "PARALLEL_CHANNEL",
+     "FIB_EXTENSION",
+     "PRICE_RANGE",
+     "DATE_RANGE",
+     "ARROW",
+     "XABCD_PATTERN",
+     "CYPHER_PATTERN",
+     "ABCD_PATTERN",
+     "THREE_DRIVES_PATTERN",
+     "HEAD_AND_SHOULDERS",
+     "TRIANGLE_PATTERN",
+     "ELLIOTT_IMPULSE_WAVE",
+     "ELLIOTT_CORRECTION_WAVE",
+     "ELLIOTT_TRIANGLE_WAVE",
+     "ELLIOTT_DOUBLE_COMBO",
+     "ELLIOTT_TRIPLE_COMBO"
+    ]
+   }
+  },
+  "wallet_reset": {
+   "cols": [
+    {
+     "n": "reset_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "user_id",
+     "t": "uuid",
+     "nn": true
+    },
+    {
+     "n": "period_start",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "reset_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "created_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "updated_at",
+     "t": "timestamptz",
+     "nn": true
+    },
+    {
+     "n": "version",
+     "t": "bigint",
+     "nn": true
+    },
+    {
+     "n": "worth_before_spot_amount",
+     "t": "numeric(28,8)",
+     "nn": true
+    },
+    {
+     "n": "worth_after_spot_amount",
+     "t": "numeric(28,8)",
+     "nn": true
+    },
+    {
+     "n": "worth_before_futures_amount",
+     "t": "numeric(28,8)",
+     "nn": true
+    },
+    {
+     "n": "worth_after_futures_amount",
+     "t": "numeric(28,8)",
+     "nn": true
+    }
+   ],
+   "pk": [
+    "reset_id"
+   ],
+   "uk": [],
+   "enums": {}
+  }
+ },
+ "fks": [
+  {
+   "t": "user_profile",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "user_token",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "user_device",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "crypto_pair",
+   "c": [
+    "base_coin_id"
+   ],
+   "rt": "coin",
+   "rc": [
+    "coin_id"
+   ]
+  },
+  {
+   "t": "crypto_pair",
+   "c": [
+    "quote_coin_id"
+   ],
+   "rt": "coin",
+   "rc": [
+    "coin_id"
+   ]
+  },
+  {
+   "t": "ohlcv",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "technical_indicator",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "spot_market_data",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "futures_market_data",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "leverage_bracket",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "leverage_bracket",
+   "c": [
+    "updated_by"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "watchlist",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "watchlist",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "alert",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "alert",
+   "c": [
+    "watchlist_id"
+   ],
+   "rt": "watchlist",
+   "rc": [
+    "watchlist_id"
+   ]
+  },
+  {
+   "t": "notification",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "notification",
+   "c": [
+    "alert_id"
+   ],
+   "rt": "alert",
+   "rc": [
+    "alert_id"
+   ]
+  },
+  {
+   "t": "trading_plan",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "trading_plan",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "trading_plan_warning",
+   "c": [
+    "plan_id"
+   ],
+   "rt": "trading_plan",
+   "rc": [
+    "plan_id"
+   ]
+  },
+  {
+   "t": "trading_journal",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "trading_journal",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "trading_journal",
+   "c": [
+    "plan_id"
+   ],
+   "rt": "trading_plan",
+   "rc": [
+    "plan_id"
+   ]
+  },
+  {
+   "t": "trading_journal",
+   "c": [
+    "strategy_id"
+   ],
+   "rt": "trading_strategy",
+   "rc": [
+    "strategy_id"
+   ]
+  },
+  {
+   "t": "ai_conversation",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "ai_conversation",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "ai_message",
+   "c": [
+    "conversation_id"
+   ],
+   "rt": "ai_conversation",
+   "rc": [
+    "conversation_id"
+   ]
+  },
+  {
+   "t": "ai_configuration",
+   "c": [
+    "updated_by"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "subscription_order",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "subscription_order",
+   "c": [
+    "package_id"
+   ],
+   "rt": "subscription_package",
+   "rc": [
+    "package_id"
+   ]
+  },
+  {
+   "t": "user_subscription",
+   "c": [
+    "order_id"
+   ],
+   "rt": "subscription_order",
+   "rc": [
+    "order_id"
+   ]
+  },
+  {
+   "t": "forum_post",
+   "c": [
+    "author_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "post_coin",
+   "c": [
+    "post_id"
+   ],
+   "rt": "forum_post",
+   "rc": [
+    "post_id"
+   ]
+  },
+  {
+   "t": "post_coin",
+   "c": [
+    "coin_id"
+   ],
+   "rt": "coin",
+   "rc": [
+    "coin_id"
+   ]
+  },
+  {
+   "t": "forum_comment",
+   "c": [
+    "post_id"
+   ],
+   "rt": "forum_post",
+   "rc": [
+    "post_id"
+   ]
+  },
+  {
+   "t": "forum_comment",
+   "c": [
+    "author_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "forum_comment",
+   "c": [
+    "parent_comment_id"
+   ],
+   "rt": "forum_comment",
+   "rc": [
+    "comment_id"
+   ]
+  },
+  {
+   "t": "engagement",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "engagement",
+   "c": [
+    "post_id"
+   ],
+   "rt": "forum_post",
+   "rc": [
+    "post_id"
+   ]
+  },
+  {
+   "t": "engagement",
+   "c": [
+    "comment_id"
+   ],
+   "rt": "forum_comment",
+   "rc": [
+    "comment_id"
+   ]
+  },
+  {
+   "t": "post_media",
+   "c": [
+    "post_id"
+   ],
+   "rt": "forum_post",
+   "rc": [
+    "post_id"
+   ]
+  },
+  {
+   "t": "post_report",
+   "c": [
+    "post_id"
+   ],
+   "rt": "forum_post",
+   "rc": [
+    "post_id"
+   ]
+  },
+  {
+   "t": "post_report",
+   "c": [
+    "reporter_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "post_report",
+   "c": [
+    "resolved_by"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "news_source",
+   "c": [
+    "managed_by"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "news_crawl_log",
+   "c": [
+    "source_id"
+   ],
+   "rt": "news_source",
+   "rc": [
+    "source_id"
+   ]
+  },
+  {
+   "t": "news_article",
+   "c": [
+    "source_id"
+   ],
+   "rt": "news_source",
+   "rc": [
+    "source_id"
+   ]
+  },
+  {
+   "t": "news_article_tag",
+   "c": [
+    "article_id"
+   ],
+   "rt": "news_article",
+   "rc": [
+    "article_id"
+   ]
+  },
+  {
+   "t": "news_article_tag",
+   "c": [
+    "tag_id"
+   ],
+   "rt": "news_tag",
+   "rc": [
+    "tag_id"
+   ]
+  },
+  {
+   "t": "news_article_coin",
+   "c": [
+    "article_id"
+   ],
+   "rt": "news_article",
+   "rc": [
+    "article_id"
+   ]
+  },
+  {
+   "t": "news_article_coin",
+   "c": [
+    "coin_id"
+   ],
+   "rt": "coin",
+   "rc": [
+    "coin_id"
+   ]
+  },
+  {
+   "t": "system_setting",
+   "c": [
+    "updated_by"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "audit_log",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "funding_rate_history",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "legacy_paper_account",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "legacy_paper_transfer",
+   "c": [
+    "account_id"
+   ],
+   "rt": "legacy_paper_account",
+   "rc": [
+    "account_id"
+   ]
+  },
+  {
+   "t": "legacy_paper_transfer",
+   "c": [
+    "coin_id"
+   ],
+   "rt": "coin",
+   "rc": [
+    "coin_id"
+   ]
+  },
+  {
+   "t": "trading_journal_level_change",
+   "c": [
+    "journal_id"
+   ],
+   "rt": "trading_journal",
+   "rc": [
+    "journal_id"
+   ]
+  },
+  {
+   "t": "academy_article",
+   "c": [
+    "topic_id"
+   ],
+   "rt": "academy_topic",
+   "rc": [
+    "topic_id"
+   ]
+  },
+  {
+   "t": "academy_article",
+   "c": [
+    "created_by"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "academy_article",
+   "c": [
+    "updated_by"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "academy_term",
+   "c": [
+    "article_id"
+   ],
+   "rt": "academy_article",
+   "rc": [
+    "article_id"
+   ]
+  },
+  {
+   "t": "academy_progress",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "academy_progress",
+   "c": [
+    "article_id"
+   ],
+   "rt": "academy_article",
+   "rc": [
+    "article_id"
+   ]
+  },
+  {
+   "t": "news_article",
+   "c": [
+    "hidden_by"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "wallet_balance",
+   "c": [
+    "coin_id"
+   ],
+   "rt": "coin",
+   "rc": [
+    "coin_id"
+   ]
+  },
+  {
+   "t": "wallet_ledger_entry",
+   "c": [
+    "coin_id"
+   ],
+   "rt": "coin",
+   "rc": [
+    "coin_id"
+   ]
+  },
+  {
+   "t": "order_list",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "trade_order",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "trade_order",
+   "c": [
+    "list_id"
+   ],
+   "rt": "order_list",
+   "rc": [
+    "list_id"
+   ]
+  },
+  {
+   "t": "order_fill",
+   "c": [
+    "order_id"
+   ],
+   "rt": "trade_order",
+   "rc": [
+    "order_id"
+   ]
+  },
+  {
+   "t": "order_fill",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "order_fill",
+   "c": [
+    "fee_coin_id"
+   ],
+   "rt": "coin",
+   "rc": [
+    "coin_id"
+   ]
+  },
+  {
+   "t": "wallet_balance",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "wallet_ledger_entry",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "order_list",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "trade_order",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "trade_order",
+   "c": [
+    "plan_id"
+   ],
+   "rt": "trading_plan",
+   "rc": [
+    "plan_id"
+   ]
+  },
+  {
+   "t": "order_fill",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "equity_snapshot",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "user_relation",
+   "c": [
+    "source_user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "user_relation",
+   "c": [
+    "target_user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "post_report",
+   "c": [
+    "comment_id"
+   ],
+   "rt": "forum_comment",
+   "rc": [
+    "comment_id"
+   ]
+  },
+  {
+   "t": "futures_account_config",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "futures_symbol_config",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "futures_symbol_config",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "futures_position",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "futures_position",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "futures_margin_adjustment",
+   "c": [
+    "position_id"
+   ],
+   "rt": "futures_position",
+   "rc": [
+    "position_id"
+   ]
+  },
+  {
+   "t": "futures_margin_adjustment",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "futures_margin_adjustment",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "order_fill",
+   "c": [
+    "position_id"
+   ],
+   "rt": "futures_position",
+   "rc": [
+    "position_id"
+   ]
+  },
+  {
+   "t": "trade_order",
+   "c": [
+    "parent_order_id"
+   ],
+   "rt": "trade_order",
+   "rc": [
+    "order_id"
+   ]
+  },
+  {
+   "t": "wallet_ledger_entry",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "ai_message",
+   "c": [
+    "question_id"
+   ],
+   "rt": "ai_message",
+   "rc": [
+    "message_id"
+   ]
+  },
+  {
+   "t": "subscription_order",
+   "c": [
+    "handled_by"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "user_subscription",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "user_subscription",
+   "c": [
+    "carried_from_id"
+   ],
+   "rt": "user_subscription",
+   "rc": [
+    "subscription_id"
+   ]
+  },
+  {
+   "t": "chart_layout",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "chart_layout",
+   "c": [
+    "pair_id"
+   ],
+   "rt": "crypto_pair",
+   "rc": [
+    "pair_id"
+   ]
+  },
+  {
+   "t": "chart_drawing",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  },
+  {
+   "t": "chart_drawing",
+   "c": [
+    "layout_id",
+    "user_id"
+   ],
+   "rt": "chart_layout",
+   "rc": [
+    "layout_id",
+    "user_id"
+   ]
+  },
+  {
+   "t": "trading_journal",
+   "c": [
+    "paper_order_id"
+   ],
+   "rt": "trade_order",
+   "rc": [
+    "order_id"
+   ]
+  },
+  {
+   "t": "trading_journal",
+   "c": [
+    "paper_position_id"
+   ],
+   "rt": "futures_position",
+   "rc": [
+    "position_id"
+   ]
+  },
+  {
+   "t": "wallet_reset",
+   "c": [
+    "user_id"
+   ],
+   "rt": "user_account",
+   "rc": [
+    "user_id"
+   ]
+  }
+ ],
+ "other_checks": {
+  "user_account": [
+   "failed_login_count >= 0",
+   "failed_password_change_count >= 0"
+  ],
+  "user_token": [
+   "(token_type = 'REFRESH') = (token_family_id IS NOT NULL)"
+  ],
+  "crypto_pair": [
+   "base_coin_id <> quote_coin_id",
+   "is_futures_enabled OR max_leverage IS NULL",
+   " coalesce(spot_min_price, 1) > 0 AND coalesce(spot_max_price, 1) > 0 AND coalesce(spot_min_qty, 1) > 0 AND coalesce(spot_max_qty, 1) > 0 AND coalesce(spot_market_min_qty, 1) > 0 AND coalesce(spot_market_max_qty, 1) > 0 AND coalesce(spot_market_step_size, 1) > 0 AND coalesce(spot_max_notional, 1) > 0 AND coalesce(spot_bid_multiplier_up, 1) > 0 AND coalesce(spot_bid_multiplier_down, 1) > 0 AND coalesce(spot_ask_multiplier_up, 1) > 0 AND coalesce(spot_ask_multiplier_down, 1) > 0 AND coalesce(spot_min_trailing_above_delta, 1) > 0 AND coalesce(spot_max_trailing_above_delta, 1) > 0 AND coalesce(spot_min_trailing_below_delta, 1) > 0 AND coalesce(spot_max_trailing_below_delta, 1) > 0 AND coalesce(spot_max_num_orders, 1) > 0 AND coalesce(spot_max_num_algo_orders, 1) > 0",
+   " coalesce(futures_multiplier_up, 1) > 0 AND coalesce(futures_multiplier_down, 1) > 0 AND coalesce(futures_max_num_orders, 1) > 0 AND coalesce(futures_max_num_algo_orders, 1) > 0",
+   " coalesce(futures_min_price, 1) > 0 AND coalesce(futures_max_price, 1) > 0 AND coalesce(futures_min_qty, 1) > 0 AND coalesce(futures_max_qty, 1) > 0 AND coalesce(futures_market_min_qty, 1) > 0 AND coalesce(futures_market_max_qty, 1) > 0 AND coalesce(futures_market_step_size, 1) > 0"
+  ],
+  "technical_indicator": [
+   "market_type <> 'SPOT' OR derivatives_score IS NULL"
+  ],
+  "alert": [
+   " (alert_type = 'PRICE' AND indicator_name IS NULL AND timeframe IS NULL) OR (alert_type = 'INDICATOR' AND indicator_name IS NOT NULL AND timeframe IS NOT NULL) ",
+   "cooldown_minutes IS NULL OR cooldown_minutes >= 1",
+   "expires_at IS NULL OR expires_at <= updated_at + interval '90 days'",
+   "indicator_name IS NULL OR indicator_name NOT IN ('FUNDING_RATE', 'OPEN_INTEREST_CHANGE') OR (market_type = 'FUTURES' AND timeframe = '1h')",
+   "(threshold_value IS NULL) = (coalesce(indicator_name, '') IN ('MACD_CROSS', 'EMA_CROSS'))"
+  ],
+  "trading_plan": [
+   "margin_mode IS NULL OR margin_mode = 'ISOLATED'",
+   "market_type <> 'SPOT' OR direction = 'LONG'",
+   " market_type <> 'SPOT' OR (leverage IS NULL AND margin_mode IS NULL AND maintenance_margin_rate_used IS NULL AND estimated_liquidation_price IS NULL) ",
+   "(plan_status = 'EXECUTED') = (executed_at IS NOT NULL)",
+   "(plan_status = 'CANCELLED') = (cancelled_at IS NOT NULL)",
+   "(plan_status = 'EXPIRED') = (expired_at IS NOT NULL)",
+   "(plan_status = 'EXECUTED') = (fill_price IS NOT NULL)",
+   "entry_type NOT IN ('LIMIT', 'STOP') OR entry_price IS NOT NULL",
+   "plan_status NOT IN ('ACTIVE', 'EXECUTED', 'EXPIRED', 'INVALIDATED') OR activated_at IS NOT NULL",
+   "(plan_status = 'INVALIDATED') = (invalidated_at IS NOT NULL)",
+   "(plan_status = 'INVALIDATED') = (invalidation_reason IS NOT NULL)",
+   "invalidation_price IS NULL OR (entry_type <> 'MARKET' AND invalidation_price > 0)",
+   "max_entry_deviation_r IS NULL OR max_entry_deviation_r > 0",
+   "(plan_status = 'EXECUTED') = (fill_liquidity IS NOT NULL)",
+   "setup_score_at_plan IS NULL OR setup_score_at_plan BETWEEN 0 AND 100",
+   "(estimated_entry_fee IS NULL) = (estimated_stop_loss_exit_fee IS NULL) AND (estimated_entry_fee IS NULL) = (estimated_take_profit_exit_fee IS NULL) AND (estimated_entry_fee IS NULL) = (estimated_slippage IS NULL) AND (estimated_entry_fee IS NULL) = (loss_at_stop_loss IS NULL) AND (estimated_entry_fee IS NULL) = (fee_share_of_risk IS NULL) AND (estimated_entry_fee IS NULL) = (net_risk_reward_ratio IS NULL)",
+   "estimated_entry_fee >= 0 AND estimated_stop_loss_exit_fee >= 0 AND estimated_take_profit_exit_fee >= 0 AND estimated_slippage >= 0 AND loss_at_stop_loss > 0 AND fee_share_of_risk >= 0"
+  ],
+  "trading_journal": [
+   "market_type <> 'SPOT' OR direction = 'LONG'",
+   "market_type <> 'SPOT' OR leverage IS NULL",
+   "entry_fee_amount IS NULL OR entry_fee_amount >= 0",
+   "liquidation_price IS NULL OR (liquidation_price > 0 AND market_type = 'FUTURES')",
+   "NOT funding_incomplete OR funding_fee_amount IS NOT NULL",
+   "funding_incomplete OR missing_funding_times IS NULL",
+   "trade_status <> 'OPEN' OR (exit_price IS NULL AND exit_time IS NULL AND close_reason IS NULL AND realized_pnl IS NULL)",
+   "level_change_count >= 0",
+   "setup_description IS NULL OR char_length(setup_description) <= 4000",
+   "lessons_learned IS NULL OR char_length(lessons_learned) <= 4000",
+   "mistakes IS NULL OR char_length(mistakes) <= 4000",
+   "chart_image_public_id IS NULL OR chart_image_url IS NOT NULL",
+   " (source = 'SIMULATED' AND plan_id IS NOT NULL) OR (source IN ('MANUAL', 'DEMO_ORDER') AND plan_id IS NULL)",
+   "trade_status <> 'CLOSED' OR source = 'MANUAL' OR (exit_price IS NOT NULL AND exit_time IS NOT NULL AND close_reason IS NOT NULL AND realized_pnl IS NOT NULL AND fee_amount IS NOT NULL)",
+   "source <> 'DEMO_ORDER' OR paper_order_id IS NOT NULL OR paper_position_id IS NOT NULL",
+   " (paper_order_id IS NULL OR market_type = 'SPOT') AND (paper_position_id IS NULL OR market_type = 'FUTURES')",
+   "exit_quantity >= 0 AND exit_quantity <= quantity AND exit_notional >= 0 AND exit_fee_amount >= 0"
+  ],
+  "ai_message": [
+   "question_id IS NULL OR sender_role = 'ASSISTANT'"
+  ],
+  "subscription_package": [
+   "currency = 'VND'",
+   " (tier = 'FREE' AND tier_rank = 0) OR (tier = 'PRO' AND tier_rank = 1) OR (tier = 'PREMIUM' AND tier_rank = 2)",
+   " (tier = 'FREE') = (price_amount = 0 AND duration_days IS NULL AND NOT is_purchasable)",
+   "tier = 'FREE' OR duration_days IS NOT NULL",
+   "duration_days IS NULL OR duration_days BETWEEN 1 AND 366",
+   "tier = 'FREE' OR price_amount > 0",
+   "tier <> 'FREE' OR is_active",
+   "ai_daily_quota >= 0",
+   "active_plan_max IS NULL OR active_plan_max >= 0",
+   "watchlist_max IS NULL OR watchlist_max >= 0",
+   "active_alert_max IS NULL OR active_alert_max >= 0"
+  ],
+  "subscription_order": [
+   "currency = 'VND'",
+   "amount >= 0",
+   " (handled_at IS NULL AND handled_by IS NULL AND handling_note IS NULL) OR (manual_handling AND handled_at IS NOT NULL AND handled_by IS NOT NULL)"
+  ],
+  "user_subscription": [
+   "end_at > start_at",
+   " value_vnd >= 0 AND carried_value_vnd >= 0 AND carried_value_vnd <= value_vnd AND bonus_days >= 0"
+  ],
+  "forum_post": [
+   "is_official = (official_category IS NOT NULL)"
+  ],
+  "forum_comment": [
+   "parent_comment_id <> comment_id"
+  ],
+  "engagement": [
+   "(post_id IS NULL) <> (comment_id IS NULL)",
+   "action_type NOT IN ('VIEW', 'BULLISH', 'BEARISH') OR post_id IS NOT NULL"
+  ],
+  "post_report": [
+   "report_status <> 'RESOLVED' OR resolved_by IS NOT NULL",
+   "(comment_id IS NULL) = (reported_content IS NULL)",
+   " resolution_action IS NULL OR (comment_id IS NULL AND resolution_action NOT IN ('HIDE_COMMENT', 'REMOVE_COMMENT')) OR (comment_id IS NOT NULL AND resolution_action NOT IN ('HIDE_POST', 'REMOVE_POST')) "
+  ],
+  "news_source": [
+   "crawl_interval_minutes >= 15"
+  ],
+  "news_article": [
+   "summary_attempts >= 0",
+   "(hidden_at IS NULL) = (hidden_by IS NULL)"
+  ],
+  "dropped_backfill_gap": [
+   "gap_from <= gap_to",
+   "failure_count > 0"
+  ],
+  "academy_article": [
+   "reading_minutes BETWEEN 1 AND 120",
+   "path_order IS NULL OR path_order > 0",
+   "article_status <> 'PUBLISHED' OR published_at IS NOT NULL"
+  ],
+  "legacy_paper_transfer": [
+   "from_wallet <> to_wallet",
+   "amount > 0"
+  ],
+  "wallet_balance": [
+   "free_amount >= 0",
+   "locked_amount >= 0",
+   "cost_basis_amount IS NULL OR cost_basis_amount >= 0",
+   "wallet_type = 'FUTURES' OR free_amount >= 0",
+   "locked_amount >= 0 AND (wallet_type <> 'FUTURES' OR locked_amount = 0)"
+  ],
+  "wallet_ledger_entry": [
+   "amount <> 0",
+   "(ref_type IS NULL) = (ref_id IS NULL)",
+   "(entry_type = 'TRANSFER') = (client_transfer_id IS NOT NULL)",
+   "entry_type <> 'TRANSFER' OR ref_type = 'TRANSFER'",
+   "pair_id IS NULL OR wallet_type = 'FUTURES'"
+  ],
+  "trade_order": [
+   " market_type <> 'SPOT' OR (position_side IS NULL AND NOT reduce_only AND NOT close_position AND (working_type IS NULL OR working_type = 'LAST_PRICE'))",
+   "market_type <> 'FUTURES' OR position_side IS NOT NULL",
+   "callback_rate IS NULL OR callback_rate > 0",
+   " orig_quantity IS NOT NULL OR (quote_order_amount IS NOT NULL AND market_type = 'SPOT' AND order_type = 'MARKET') OR close_position",
+   " executed_quantity >= 0 AND cum_quote_amount >= 0 AND (orig_quantity IS NULL OR executed_quantity <= orig_quantity)",
+   " (order_status IN ('FILLED', 'CANCELED', 'EXPIRED', 'REJECTED')) = (closed_at IS NOT NULL)",
+   " (order_type IN ('LIMIT', 'STOP_LOSS_LIMIT', 'TAKE_PROFIT_LIMIT') OR (market_type = 'FUTURES' AND order_type IN ('STOP', 'TAKE_PROFIT'))) = (limit_price IS NOT NULL AND time_in_force IS NOT NULL)",
+   " CASE WHEN market_type = 'SPOT' AND order_type IN ('STOP_LOSS', 'STOP_LOSS_LIMIT', 'TAKE_PROFIT', 'TAKE_PROFIT_LIMIT') THEN (stop_price IS NOT NULL OR callback_rate IS NOT NULL) AND trigger_condition IS NOT NULL WHEN market_type = 'FUTURES' AND order_type IN ('STOP', 'STOP_MARKET', 'TAKE_PROFIT', 'TAKE_PROFIT_MARKET') THEN stop_price IS NOT NULL AND trigger_condition IS NOT NULL ELSE TRUE END",
+   " (order_type <> 'TRAILING_STOP_MARKET' OR (callback_rate IS NOT NULL AND trigger_condition IS NOT NULL)) AND (callback_rate IS NULL OR order_type = 'TRAILING_STOP_MARKET' OR (market_type = 'SPOT' AND order_type IN ('STOP_LOSS', 'STOP_LOSS_LIMIT', 'TAKE_PROFIT', 'TAKE_PROFIT_LIMIT')))",
+   "activated_at IS NULL OR list_id IS NOT NULL",
+   "(COALESCE(time_in_force, '') = 'GTD') = (good_till_date IS NOT NULL)",
+   "market_type <> 'FUTURES' OR length(client_order_id) <= 36",
+   "parent_order_id IS NULL OR market_type = 'FUTURES'",
+   "NOT price_protect OR market_type = 'FUTURES'",
+   "amend_count >= 0 AND amend_count <= 10000"
+  ],
+  "order_fill": [
+   " fill_price > 0 AND fill_quantity > 0 AND quote_amount > 0 AND fee_amount >= 0",
+   " (market_type = 'SPOT' AND position_side IS NULL AND realized_pnl_amount IS NULL) OR (market_type = 'FUTURES' AND position_side IS NOT NULL)",
+   "(quote_usdt_price_source IS NULL AND quote_usdt_price IS NULL) OR (quote_usdt_price_source = 'NONE' AND quote_usdt_price IS NULL) OR (quote_usdt_price_source <> 'NONE' AND quote_usdt_price > 0)",
+   "(market_type = 'FUTURES') = (position_id IS NOT NULL)",
+   " (market_type = 'SPOT' AND position_side IS NULL) OR (market_type = 'FUTURES' AND position_side IS NOT NULL)"
+  ],
+  "equity_snapshot": [
+   "total_equity_amount = spot_equity_amount + futures_equity_amount"
+  ],
+  "order_matching_watermark": [
+   "last_candle_open_time IS NOT NULL OR last_mark_candle_open_time IS NOT NULL",
+   "last_mark_candle_open_time IS NULL OR market_type = 'FUTURES'"
+  ],
+  "user_relation": [
+   "source_user_id <> target_user_id"
+  ],
+  "futures_symbol_config": [
+   "leverage BETWEEN 1 AND 125"
+  ],
+  "futures_position": [
+   "position_side = 'BOTH' OR position_side = direction",
+   "leverage BETWEEN 1 AND 125",
+   " quantity >= 0 AND max_quantity > 0 AND quantity <= max_quantity AND entry_price > 0 AND closed_quantity >= 0 AND (close_avg_price IS NULL OR close_avg_price > 0) AND commission_amount >= 0 AND liquidation_fee_amount >= 0",
+   " (margin_type = 'ISOLATED' AND isolated_wallet_amount IS NOT NULL AND isolated_wallet_amount >= 0) OR (margin_type = 'CROSSED' AND isolated_wallet_amount IS NULL)",
+   " (position_status = 'OPEN' AND quantity > 0 AND closed_at IS NULL AND close_reason IS NULL) OR (position_status = 'CLOSED' AND quantity = 0 AND closed_at IS NOT NULL AND close_reason IS NOT NULL AND COALESCE(isolated_wallet_amount, 0) = 0)",
+   "returned_to_cross_amount >= 0 AND (margin_type = 'ISOLATED' OR returned_to_cross_amount = 0)"
+  ],
+  "futures_margin_adjustment": [
+   "amount <> 0 AND iw_after_amount >= 0",
+   "(ref_type IS NULL) = (ref_id IS NULL)"
+  ],
+  "system_event": [
+   "occurrences >= 1",
+   "last_seen_at >= first_seen_at"
+  ],
+  "market_incident": [
+   "paused_at >= last_live_at",
+   "recovery_started_at IS NULL OR recovery_started_at >= paused_at",
+   " resumed_at IS NULL OR (recovery_started_at IS NOT NULL AND resumed_at >= recovery_started_at)"
+  ],
+  "wallet_reset": [
+   "period_start <= reset_at"
+  ]
+ },
+ "notes": {
+  "user_account": {
+   "unique": [
+    "(lower(email))"
+   ],
+   "check": [
+    "failed_login_count >= 0",
+    "failed_password_change_count >= 0"
+   ],
+   "index": []
+  },
+  "user_profile": {
+   "unique": [],
+   "check": [],
+   "index": []
+  },
+  "user_token": {
+   "unique": [],
+   "check": [
+    "(token_type = REFRESH) = (token_family_id IS NOT NULL)"
+   ],
+   "index": [
+    "(expires_at)",
+    "(token_family_id)",
+    "(user_id, token_type)"
+   ]
+  },
+  "user_device": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(user_id)"
+   ]
+  },
+  "coin": {
+   "unique": [],
+   "check": [],
+   "index": []
+  },
+  "crypto_pair": {
+   "unique": [],
+   "check": [
+    "base_coin_id <> quote_coin_id",
+    "ck_crypto_pair_futures_filters_positive",
+    "ck_crypto_pair_futures_rules_positive",
+    "ck_crypto_pair_spot_rules_positive",
+    "is_futures_enabled OR max_leverage IS NULL"
+   ],
+   "index": [
+    "(base_coin_id)",
+    "(quote_coin_id)"
+   ]
+  },
+  "ohlcv": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(open_time DESC)"
+   ]
+  },
+  "technical_indicator": {
+   "unique": [],
+   "check": [
+    "market_type <> SPOT OR derivatives_score IS NULL"
+   ],
+   "index": [
+    "(open_time DESC)"
+   ]
+  },
+  "spot_market_data": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(snapshot_time DESC)"
+   ]
+  },
+  "futures_market_data": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(snapshot_time DESC)"
+   ]
+  },
+  "leverage_bracket": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(updated_by)"
+   ]
+  },
+  "watchlist": {
+   "unique": [
+    "(user_id, pair_id)"
+   ],
+   "check": [],
+   "index": [
+    "(pair_id)"
+   ]
+  },
+  "alert": {
+   "unique": [],
+   "check": [
+    "ck_alert_futures_indicator",
+    "ck_alert_indicator_fields",
+    "ck_alert_threshold_presence",
+    "cooldown_minutes IS NULL OR cooldown_minutes >= 1",
+    "expires_at IS NULL OR expires_at <= (updated_at + 90 days)"
+   ],
+   "index": [
+    "(alert_status) WHERE alert_status = ACTIVE",
+    "(user_id)",
+    "(watchlist_id)"
+   ]
+  },
+  "notification": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(alert_id)",
+    "(created_at)",
+    "(user_id, created_at DESC)",
+    "(user_id, is_read, created_at DESC)"
+   ]
+  },
+  "trading_strategy": {
+   "unique": [],
+   "check": [],
+   "index": []
+  },
+  "trading_plan": {
+   "unique": [],
+   "check": [
+    "(plan_status = CANCELLED) = (cancelled_at IS NOT NULL)",
+    "(plan_status = EXECUTED) = (executed_at IS NOT NULL)",
+    "(plan_status = EXECUTED) = (fill_liquidity IS NOT NULL)",
+    "(plan_status = EXECUTED) = (fill_price IS NOT NULL)",
+    "(plan_status = EXPIRED) = (expired_at IS NOT NULL)",
+    "(plan_status = INVALIDATED) = (invalidated_at IS NOT NULL)",
+    "(plan_status = INVALIDATED) = (invalidation_reason IS NOT NULL)",
+    "ck_trading_plan_activated_at",
+    "ck_trading_plan_fee_estimates",
+    "ck_trading_plan_fee_estimates_not_negative",
+    "ck_trading_plan_invalidation_price",
+    "ck_trading_plan_setup_score_at_plan",
+    "ck_trading_plan_spot_has_no_futures_fields",
+    "entry_type NOT IN (LIMIT, STOP) OR entry_price IS NOT NULL",
+    "margin_mode IS NULL OR margin_mode = ISOLATED",
+    "market_type <> SPOT OR direction = LONG",
+    "max_entry_deviation_r IS NULL OR max_entry_deviation_r > 0"
+   ],
+   "index": [
+    "(pair_id)",
+    "(pair_id, plan_status) WHERE plan_status = ACTIVE",
+    "(user_id)"
+   ]
+  },
+  "trading_plan_warning": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(plan_id)"
+   ]
+  },
+  "trading_journal": {
+   "unique": [],
+   "check": [
+    "NOT funding_incomplete OR funding_fee_amount IS NOT NULL",
+    "chart_image_public_id IS NULL OR chart_image_url IS NOT NULL",
+    "ck_trading_journal_closed_simulated_exit",
+    "ck_trading_journal_demo_order_link",
+    "ck_trading_journal_exit_quantity",
+    "ck_trading_journal_liquidation_price",
+    "ck_trading_journal_open_has_no_exit",
+    "ck_trading_journal_paper_link_market",
+    "ck_trading_journal_plan_source",
+    "entry_fee_amount IS NULL OR entry_fee_amount >= 0",
+    "funding_incomplete OR missing_funding_times IS NULL",
+    "lessons_learned IS NULL OR char_length(lessons_learned) <= 4000",
+    "level_change_count >= 0",
+    "market_type <> SPOT OR direction = LONG",
+    "market_type <> SPOT OR leverage IS NULL",
+    "mistakes IS NULL OR char_length(mistakes) <= 4000",
+    "setup_description IS NULL OR char_length(setup_description) <= 4000"
+   ],
+   "index": [
+    "(exit_time) WHERE funding_incomplete",
+    "(pair_id)",
+    "(pair_id, trade_status) WHERE trade_status = OPEN",
+    "(strategy_id)",
+    "(user_id, trade_status, exit_time DESC)",
+    "(user_id, pair_id, entry_time) WHERE trade_status = OPEN AND paper_order_id IS NOT NULL"
+   ]
+  },
+  "ai_conversation": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(pair_id)",
+    "(user_id, topic, updated_at DESC)",
+    "(user_id, updated_at DESC)"
+   ]
+  },
+  "ai_message": {
+   "unique": [],
+   "check": [
+    "question_id IS NULL OR sender_role = ASSISTANT"
+   ],
+   "index": [
+    "(conversation_id, created_at)",
+    "(created_at) WHERE message_status = PENDING",
+    "(question_id)"
+   ]
+  },
+  "ai_configuration": {
+   "unique": [
+    "(is_active) WHERE is_active"
+   ],
+   "check": [],
+   "index": [
+    "(updated_by)"
+   ]
+  },
+  "subscription_package": {
+   "unique": [
+    "(tier) WHERE tier = FREE"
+   ],
+   "check": [
+    "active_alert_max IS NULL OR active_alert_max >= 0",
+    "active_plan_max IS NULL OR active_plan_max >= 0",
+    "ai_daily_quota >= 0",
+    "ck_subscription_package_duration",
+    "ck_subscription_package_free",
+    "ck_subscription_package_tier_rank",
+    "tier <> FREE OR is_active",
+    "tier = FREE OR duration_days IS NOT NULL",
+    "tier = FREE OR price_amount > 0",
+    "watchlist_max IS NULL OR watchlist_max >= 0"
+   ],
+   "index": []
+  },
+  "subscription_order": {
+   "unique": [
+    "(user_id) WHERE order_status = PENDING"
+   ],
+   "check": [
+    "amount >= 0",
+    "ck_subscription_order_handled"
+   ],
+   "index": [
+    "(created_at) WHERE manual_handling AND handled_at IS NULL",
+    "(handled_by)",
+    "(order_status, created_at)",
+    "(package_id)",
+    "(user_id)"
+   ]
+  },
+  "user_subscription": {
+   "unique": [
+    "(user_id) WHERE subscription_status = ACTIVE"
+   ],
+   "check": [
+    "ck_user_subscription_value",
+    "end_at > start_at"
+   ],
+   "index": [
+    "(end_at) WHERE subscription_status = ACTIVE",
+    "(subscription_status, end_at)",
+    "(user_id)"
+   ]
+  },
+  "forum_post": {
+   "unique": [],
+   "check": [
+    "is_official = (official_category IS NOT NULL)"
+   ],
+   "index": [
+    "(author_id)",
+    "(post_status, created_at DESC)"
+   ]
+  },
+  "post_coin": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(coin_id)"
+   ]
+  },
+  "forum_comment": {
+   "unique": [],
+   "check": [
+    "parent_comment_id <> comment_id"
+   ],
+   "index": [
+    "(author_id)",
+    "(parent_comment_id)",
+    "(post_id, created_at)"
+   ]
+  },
+  "engagement": {
+   "unique": [
+    "(user_id, comment_id, action_type) WHERE comment_id IS NOT NULL",
+    "(user_id, post_id) WHERE action_type IN (BULLISH, BEARISH)",
+    "(user_id, post_id, action_type) WHERE post_id IS NOT NULL"
+   ],
+   "check": [
+    "(post_id IS NULL) <> (comment_id IS NULL)",
+    "action_type NOT IN (VIEW, BULLISH, BEARISH) OR post_id IS NOT NULL"
+   ],
+   "index": [
+    "(comment_id)",
+    "(post_id)",
+    "(user_id)"
+   ]
+  },
+  "post_media": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(post_id, sort_order)"
+   ]
+  },
+  "post_report": {
+   "unique": [
+    "(comment_id, reporter_id) WHERE comment_id IS NOT NULL",
+    "(post_id, reporter_id) WHERE comment_id IS NULL"
+   ],
+   "check": [
+    "(comment_id IS NULL) = (reported_content IS NULL)",
+    "ck_post_report_action_fits_target",
+    "report_status <> RESOLVED OR resolved_by IS NOT NULL"
+   ],
+   "index": [
+    "(comment_id)",
+    "(post_id)",
+    "(report_status, created_at)",
+    "(reporter_id)",
+    "(resolved_by)"
+   ]
+  },
+  "news_source": {
+   "unique": [],
+   "check": [
+    "crawl_interval_minutes >= 15"
+   ],
+   "index": [
+    "(managed_by)"
+   ]
+  },
+  "news_crawl_log": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(source_id, started_at DESC)"
+   ]
+  },
+  "news_article": {
+   "unique": [],
+   "check": [
+    "(hidden_at IS NULL) = (hidden_by IS NULL)",
+    "summary_attempts >= 0"
+   ],
+   "index": [
+    "(hidden_by)",
+    "(published_at DESC)",
+    "(published_at DESC) WHERE ai_summary IS NULL",
+    "(source_id)",
+    "(title_hash, published_at)"
+   ]
+  },
+  "news_tag": {
+   "unique": [],
+   "check": [],
+   "index": []
+  },
+  "news_article_tag": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(tag_id)"
+   ]
+  },
+  "news_article_coin": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(coin_id)"
+   ]
+  },
+  "system_setting": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(updated_by)"
+   ]
+  },
+  "audit_log": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(action_code, created_at DESC)",
+    "(created_at DESC)",
+    "(entity_type, entity_id)",
+    "(user_id, created_at DESC)"
+   ]
+  },
+  "event_publication": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(completion_date)",
+    "(serialized_event) hash"
+   ]
+  },
+  "funding_rate_history": {
+   "unique": [],
+   "check": [],
+   "index": []
+  },
+  "binance_ban": {
+   "unique": [],
+   "check": [],
+   "index": []
+  },
+  "matching_watermark": {
+   "unique": [],
+   "check": [],
+   "index": []
+  },
+  "dropped_backfill_gap": {
+   "unique": [],
+   "check": [
+    "failure_count > 0",
+    "gap_from <= gap_to"
+   ],
+   "index": []
+  },
+  "trading_journal_level_change": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(journal_id, changed_at)"
+   ]
+  },
+  "academy_topic": {
+   "unique": [],
+   "check": [],
+   "index": []
+  },
+  "academy_article": {
+   "unique": [],
+   "check": [
+    "article_status <> PUBLISHED OR published_at IS NOT NULL",
+    "path_order IS NULL OR path_order > 0",
+    "reading_minutes >= 1 AND reading_minutes <= 120"
+   ],
+   "index": [
+    "(created_by)",
+    "(topic_id, sort_order)",
+    "(updated_by)"
+   ]
+  },
+  "academy_term": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(article_id)"
+   ]
+  },
+  "academy_progress": {
+   "unique": [
+    "(user_id, article_id)"
+   ],
+   "check": [],
+   "index": [
+    "(article_id)"
+   ]
+  },
+  "legacy_paper_account": {
+   "unique": [],
+   "check": [],
+   "index": []
+  },
+  "legacy_paper_transfer": {
+   "unique": [
+    "(account_id, client_transfer_id)"
+   ],
+   "check": [
+    "amount > 0",
+    "from_wallet <> to_wallet"
+   ],
+   "index": [
+    "(account_id, created_at DESC)",
+    "(coin_id)"
+   ]
+  },
+  "wallet_balance": {
+   "unique": [
+    "(user_id, wallet_type, coin_id)"
+   ],
+   "check": [
+    "ck_wallet_balance_locked",
+    "cost_basis_amount IS NULL OR cost_basis_amount >= 0",
+    "wallet_type = FUTURES OR free_amount >= 0"
+   ],
+   "index": [
+    "(coin_id)"
+   ]
+  },
+  "wallet_ledger_entry": {
+   "unique": [
+    "(ref_type, ref_id) WHERE entry_type = FUNDING_FEE",
+    "(user_id, wallet_type, coin_id) WHERE entry_type = INITIAL_GRANT",
+    "(user_id, client_transfer_id) WHERE entry_type = TRANSFER AND amount < 0"
+   ],
+   "check": [
+    "(entry_type = TRANSFER) = (client_transfer_id IS NOT NULL)",
+    "(ref_type IS NULL) = (ref_id IS NULL)",
+    "amount <> 0",
+    "entry_type <> TRANSFER OR ref_type = TRANSFER",
+    "pair_id IS NULL OR wallet_type = FUTURES"
+   ],
+   "index": [
+    "(coin_id)",
+    "(pair_id)",
+    "(user_id, created_at DESC)"
+   ]
+  },
+  "order_list": {
+   "unique": [
+    "(user_id, list_client_order_id)"
+   ],
+   "check": [],
+   "index": [
+    "(pair_id)"
+   ]
+  },
+  "trade_order": {
+   "unique": [
+    "(user_id, client_order_id)"
+   ],
+   "check": [
+    "((COALESCE(time_in_force, '')) = GTD) = (good_till_date IS NOT NULL)",
+    "NOT price_protect OR market_type = FUTURES",
+    "activated_at IS NULL OR list_id IS NOT NULL",
+    "amend_count >= 0 AND amend_count <= 10000",
+    "callback_rate IS NULL OR callback_rate > 0",
+    "ck_trade_order_closed_at",
+    "ck_trade_order_executed",
+    "ck_trade_order_limit_price",
+    "ck_trade_order_size",
+    "ck_trade_order_spot_fields",
+    "ck_trade_order_stop_price",
+    "ck_trade_order_trailing",
+    "market_type <> FUTURES OR length(client_order_id) <= 36",
+    "market_type <> FUTURES OR position_side IS NOT NULL",
+    "parent_order_id IS NULL OR market_type = FUTURES"
+   ],
+   "index": [
+    "(list_id)",
+    "(pair_id)",
+    "(pair_id, market_type) WHERE order_status IN (NEW, PARTIALLY_FILLED)",
+    "(plan_id)",
+    "(user_id, created_at DESC)"
+   ]
+  },
+  "order_fill": {
+   "unique": [],
+   "check": [
+    "(market_type = FUTURES) = (position_id IS NOT NULL)",
+    "ck_order_fill_amounts",
+    "ck_order_fill_market_fields",
+    "ck_order_fill_quote_usdt_price"
+   ],
+   "index": [
+    "(fee_coin_id)",
+    "(order_id)",
+    "(pair_id)",
+    "(position_id, traded_at)",
+    "(user_id, traded_at DESC)"
+   ]
+  },
+  "equity_snapshot": {
+   "unique": [
+    "(user_id, snapshot_date)"
+   ],
+   "check": [
+    "total_equity_amount = (spot_equity_amount + futures_equity_amount)"
+   ],
+   "index": []
+  },
+  "order_matching_watermark": {
+   "unique": [],
+   "check": [
+    "ck_order_matching_watermark_set",
+    "last_mark_candle_open_time IS NULL OR market_type = FUTURES"
+   ],
+   "index": []
+  },
+  "user_relation": {
+   "unique": [
+    "(source_user_id, target_user_id)"
+   ],
+   "check": [
+    "source_user_id <> target_user_id"
+   ],
+   "index": [
+    "(source_user_id, relation_type, created_at DESC)",
+    "(target_user_id, relation_type, created_at DESC)"
+   ]
+  },
+  "futures_account_config": {
+   "unique": [],
+   "check": [],
+   "index": []
+  },
+  "futures_symbol_config": {
+   "unique": [
+    "(user_id, pair_id)"
+   ],
+   "check": [
+    "leverage >= 1 AND leverage <= 125"
+   ],
+   "index": [
+    "(pair_id)"
+   ]
+  },
+  "futures_position": {
+   "unique": [
+    "(user_id, pair_id, position_side) WHERE position_status = OPEN"
+   ],
+   "check": [
+    "ck_futures_position_amounts",
+    "ck_futures_position_isolated_wallet",
+    "ck_futures_position_lifecycle",
+    "ck_futures_position_returned_to_cross",
+    "leverage >= 1 AND leverage <= 125",
+    "position_side = BOTH OR position_side = direction"
+   ],
+   "index": [
+    "(pair_id, position_status)",
+    "(user_id, opened_at DESC)"
+   ]
+  },
+  "futures_margin_adjustment": {
+   "unique": [],
+   "check": [
+    "(ref_type IS NULL) = (ref_id IS NULL)",
+    "amount <> 0 AND iw_after_amount >= 0"
+   ],
+   "index": [
+    "(pair_id)",
+    "(position_id, created_at)",
+    "(user_id, created_at DESC)"
+   ]
+  },
+  "system_event": {
+   "unique": [],
+   "check": [
+    "last_seen_at >= first_seen_at",
+    "occurrences >= 1"
+   ],
+   "index": [
+    "(fingerprint, first_seen_at DESC)",
+    "(last_seen_at DESC)",
+    "(source, last_seen_at DESC)"
+   ]
+  },
+  "verification_resend_attempt": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(address_hash, requested_at)"
+   ]
+  },
+  "market_incident": {
+   "unique": [
+    "(market_type) WHERE resumed_at IS NULL"
+   ],
+   "check": [
+    "ck_market_incident_resumed",
+    "paused_at >= last_live_at",
+    "recovery_started_at IS NULL OR recovery_started_at >= paused_at"
+   ],
+   "index": [
+    "(market_type, paused_at DESC)"
+   ]
+  },
+  "chart_layout": {
+   "unique": [
+    "(layout_id, user_id)",
+    "(user_id, pair_id, seq_no)"
+   ],
+   "check": [],
+   "index": [
+    "(pair_id)"
+   ]
+  },
+  "chart_drawing": {
+   "unique": [],
+   "check": [],
+   "index": [
+    "(layout_id)",
+    "(user_id)"
+   ]
+  },
+  "wallet_reset": {
+   "unique": [],
+   "check": [
+    "period_start <= reset_at"
+   ],
+   "index": [
+    "(user_id, reset_at)"
+   ]
+  }
+ }
+}

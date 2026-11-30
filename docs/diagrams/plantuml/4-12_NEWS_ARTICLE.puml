@@ -1,0 +1,23 @@
+@startuml NEWS_ARTICLE
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+state dedup <<choice>>
+[*] --> dedup : feed item fetched (NSF-10)
+dedup --> [*] : [same URL hash, or same title hash\nwithin 48 h] / discarded (BR-48)
+dedup --> Shown : [new] / stored with its coin tags (NSF-10)
+
+state "Not hidden" as Shown {
+  [*] --> PENDING
+  PENDING --> PENDING : AI call failed [attempts < 3]\n/ retried at the next run (NSF-11)
+  PENDING --> SUMMARIZED : AI summary and sentiment stored (NSF-11)
+  PENDING -right-> FAILED : 3rd attempt failed (D-128)
+  FAILED --> PENDING : Admin asks for a new summary
+}
+
+Shown --> HIDDEN : Admin hides the article / audited (BR-57)
+HIDDEN --> Shown[H] : Admin restores / summary kept
+@enduml

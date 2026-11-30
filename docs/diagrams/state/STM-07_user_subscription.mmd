@@ -1,0 +1,16 @@
+---
+title: STM-07 USER_SUBSCRIPTION subscription_status (SDD Figure 36)
+---
+%% Source: billing/model/enums/SubscriptionStatus.java, billing/entity/UserSubscription.java (open, replace, extend,
+%% remind, expire), billing/service/impl/PaymentSettlementServiceImpl.activate, SubscriptionLifecycleServiceImpl;
+%% ck_user_subscription_status (V67). There is no SCHEDULED subscription: a paid order always opens an ACTIVE one.
+%% CANCELLED is allowed by the CHECK and the enum, but no code sets it yet.
+stateDiagram-v2
+    [*] --> ACTIVE : NEW, RENEW or UPGRADE order paid, unused value carried over (NSF-12, BR-55, BR-63)
+    ACTIVE --> ACTIVE : lower-tier payment turned into days of the plan held (D-147), or reminder before the end (NSF-14)
+    ACTIVE --> REPLACED : RENEW or UPGRADE order paid, a new ACTIVE subscription opens (BR-55, BR-63)
+    ACTIVE --> EXPIRED : end time passed, Trader back on FREE (NSF-14, BR-64)
+    ACTIVE --> CANCELLED : ended by an administrator (allowed, no code path yet)
+    REPLACED --> [*]
+    EXPIRED --> [*]
+    CANCELLED --> [*]

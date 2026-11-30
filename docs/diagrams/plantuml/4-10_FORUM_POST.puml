@@ -1,0 +1,15 @@
+@startuml FORUM_POST
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+[*] --> PUBLISHED : publish a post, with images or a video\n[video allowed by the plan] (UC-27, UC-28, BR-43)
+PUBLISHED --> PUBLISHED : edit (UC-29), report (UC-33),\nmoderation WARN_USER or DISMISS (UC-43)
+PUBLISHED -right-> HIDDEN : moderation HIDE_POST or BAN_USER\n(UC-43, BR-47)
+HIDDEN --> PUBLISHED : Admin restores (UC-43)
+PUBLISHED --> DELETED : author deletes (UC-29, BR-47),\nor moderation REMOVE_POST (UC-43)
+HIDDEN --> DELETED : author deletes (UC-29), or\nmoderation REMOVE_POST (UC-43)
+DELETED --> [*]
+@enduml

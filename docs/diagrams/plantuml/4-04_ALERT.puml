@@ -1,0 +1,23 @@
+@startuml ALERT
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+[*] --> Exists : create alert [within ACTIVE_ALERT_MAX]\n(UC-13, BR-16, BR-17)
+
+state "Alert exists" as Exists {
+  [*] --> ACTIVE
+  ACTIVE --> ACTIVE : fires in ONCE_PER_BAR or EVERY_TIME mode\n[cooldown kept] / notified (NSF-06, BR-19)
+  ACTIVE --> PAUSED : pause (UC-14)
+  PAUSED --> ACTIVE : resume [within ACTIVE_ALERT_MAX] (UC-14, BR-17)
+  ACTIVE --> TRIGGERED : fires in ONCE mode / notified (NSF-06, BR-19)
+  TRIGGERED --> ACTIVE : edit the rule (UC-14)
+  ACTIVE --> EXPIRED : expiry passed (BR-19)
+  PAUSED --> EXPIRED : expiry passed (BR-19)
+  EXPIRED --> ACTIVE : edit the rule (UC-14)
+}
+
+Exists --> [*] : delete the alert (UC-14), or its pair\nremoved from the watchlist (UC-12, BR-16)
+@enduml

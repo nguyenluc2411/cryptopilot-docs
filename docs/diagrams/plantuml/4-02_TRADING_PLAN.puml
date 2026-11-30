@@ -1,0 +1,21 @@
+@startuml TRADING_PLAN
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+[*] --> DRAFT : create and save the plan (UC-16)\n/ calculation snapshot stored (BR-31)
+[*] --> ACTIVE : create and activate at once (UC-16, UC-18)
+DRAFT --> DRAFT : edit (UC-17)
+DRAFT --> ACTIVE : activate [no BLOCKING warning, within the ACTIVE plan\nlimit, entry deviation accepted] (UC-18, BR-29, BR-62, BR-69)
+DRAFT --> CANCELLED : cancel (UC-19)
+ACTIVE --> EXECUTED : entry filled, or MARKET at activation\n(NSF-07, BR-33) / journal record OPEN (BR-34)
+ACTIVE --> EXPIRED : expiry passed before the fill (NSF-09)
+ACTIVE --> INVALIDATED : invalidation condition met\nbefore the entry (NSF-09, BR-68)
+ACTIVE --> CANCELLED : cancel (UC-19), or the pair\ndisabled by Admin (UC-45, BR-59)
+EXECUTED --> [*]
+EXPIRED --> [*]
+INVALIDATED --> [*]
+CANCELLED --> [*]
+@enduml

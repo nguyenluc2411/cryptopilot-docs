@@ -1,0 +1,22 @@
+@startuml FUTURES_POSITION
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+[*] --> OPEN : first fill on a side with no open position (TR-15, TR-16)\n/ margin type and leverage fixed, isolated wallet funded
+
+OPEN : fill in the same direction / size up, entry price averaged
+OPEN : partial reducing fill / realized P/L booked
+OPEN : add or remove isolated margin (TR-17) / adjustment recorded
+OPEN : funding time / funding fee settled (NSF-08, BR-37)
+OPEN : margin ratio ≥ 80 % / margin call notice (TR-43)
+
+OPEN --> CLOSED : TP or SL order executes the rest\n/ close_reason = TAKE_PROFIT or STOP_LOSS
+OPEN --> CLOSED : close position, market or limit (TR-17)\n/ close_reason = MANUAL
+OPEN --> CLOSED : reduce-only or reversing fill brings the size to 0\n/ close_reason = REDUCE
+OPEN --> CLOSED : mark reaches the liquidation price, or margin ≤ maintenance\n(TR-22, TR-23) / orders cancelled, liquidation fee,\nclose_reason = LIQUIDATION
+OPEN --> CLOSED : Admin disables Futures of the pair (UC-45, TR-46)\n/ closed at the last mark, close_reason = SYSTEM
+CLOSED --> [*]
+@enduml

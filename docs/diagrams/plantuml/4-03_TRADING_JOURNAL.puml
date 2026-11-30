@@ -1,0 +1,17 @@
+@startuml TRADING_JOURNAL
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+[*] --> OPEN : plan EXECUTED / record opened with source SIMULATED (BR-34),\nor a manual trade recorded without its exit (UC-24, BR-41)
+[*] --> CLOSED : manual trade recorded with its exit (UC-24, BR-41)
+OPEN --> OPEN : change stop loss or take profit (UC-21, BR-22)
+OPEN --> OPEN : funding time, Futures / funding settled (NSF-08, BR-37)
+OPEN --> CLOSED : take profit or stop loss reached on the last price\n(NSF-07, BR-35)
+OPEN --> CLOSED : liquidation price reached on the mark price,\nFutures (NSF-07, BR-27, BR-35)
+OPEN --> CLOSED : close the position at the last price (UC-21, BR-39)
+CLOSED --> CLOSED : write or edit the trade review (UC-23, BR-40)
+CLOSED --> [*] : delete a manual trade (BR-41)
+@enduml

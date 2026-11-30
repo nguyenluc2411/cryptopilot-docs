@@ -1,0 +1,13 @@
+@startuml POST_REPORT
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+[*] --> OPEN : report a post [once per user, not own post]\n(UC-33, BR-46)
+OPEN --> REVIEWING : Admin opens the reported post (UC-43)
+OPEN --> RESOLVED : decision on the post (UC-43)\n/ recorded and audited (BR-57)
+REVIEWING --> RESOLVED : decision on the post (UC-43)\n/ recorded and audited (BR-57)
+RESOLVED --> [*]
+@enduml

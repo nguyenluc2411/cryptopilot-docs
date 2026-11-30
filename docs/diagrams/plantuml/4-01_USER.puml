@@ -1,0 +1,26 @@
+@startuml USER
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+[*] --> ACTIVE : register (UC-01) / role TRADER,\nverification email sent (BR-01)
+
+state ACTIVE {
+  state "Email unverified" as Unverified
+  state "Email verified" as Verified
+  state "Log-in locked out" as LockedOut
+  [*] --> Unverified
+  Unverified --> Unverified : resend the link (UC-02, BR-65)
+  Unverified -right-> Verified : open a valid link (UC-02, BR-01)
+  Verified --> LockedOut : 5 failed log-ins in a row (BR-03)
+  LockedOut --> Verified : 15 minutes passed (BR-03)
+}
+
+ACTIVE --> LOCKED : Admin locks [not own account, not the last Admin]\n(UC-42, BR-58) / sessions revoked (BR-06), audited (BR-57)
+LOCKED --> ACTIVE[H] : Admin unlocks (UC-42) / audited (BR-57)
+ACTIVE --> BANNED : Admin bans (UC-42, BR-58), or moderation BAN_USER (UC-43)\n/ sessions revoked (BR-06), audited (BR-57)
+LOCKED --> BANNED : Admin bans (UC-42, BR-58)
+BANNED --> [*]
+@enduml

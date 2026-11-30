@@ -1,0 +1,13 @@
+@startuml AI_MESSAGE
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+[*] --> PENDING : question asked [plan quota > 0 and quota left today]\n(UC-35, BR-50) / context snapshot stored (BR-51)
+PENDING --> COMPLETED : answer received with the disclaimer (NSF-16)\n/ one quota unit used (BR-50, BR-51)
+PENDING --> FAILED : AI Service error or 60 s timeout\n/ no quota used (BR-50, MSG31)
+COMPLETED --> [*]
+FAILED --> [*]
+@enduml

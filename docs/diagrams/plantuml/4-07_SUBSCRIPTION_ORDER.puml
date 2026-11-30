@@ -1,0 +1,20 @@
+@startuml SUBSCRIPTION_ORDER
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+[*] --> PENDING : purchase a package [credit < list price, else MSG47] (UC-38)\n/ order type, list price, credit and amount fixed (BR-56)
+PENDING --> PAID : IPN or reconciliation success [signature valid,\namount equal, order PENDING] (NSF-12, NSF-13, BR-53)
+PENDING --> FAILED : gateway failure result (NSF-12)
+PENDING --> EXPIRED : unpaid after ORDER_EXPIRY_MINUTES,\nconfirmed with the gateway (NSF-13, BR-54)
+
+PAID : entry / apply the order type to the subscriptions (BR-55, BR-63)
+PAID : entry / [subscriptions changed since the order] flag for manual handling (BR-63)
+PAID --> PAID : Admin marks the flagged order handled (UC-48)\n/ audited (BR-57)
+
+PAID --> [*]
+FAILED --> [*]
+EXPIRED --> [*]
+@enduml

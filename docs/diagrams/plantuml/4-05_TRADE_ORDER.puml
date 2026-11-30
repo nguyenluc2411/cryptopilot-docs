@@ -1,0 +1,30 @@
+@startuml TRADE_ORDER
+hide empty description
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+state "Open order" as Open {
+  NEW --> NEW : amend LIMIT price or quantity (Futures, TR-25)
+  NEW --> PARTIALLY_FILLED : part executed
+  PARTIALLY_FILLED --> PARTIALLY_FILLED : another part executed
+}
+
+[*] --> NEW : place a Spot or Futures order, accepted\n(TR-02, TR-15, TR-20)
+[*] --> PENDING_NEW : pending leg of an OTO or OTOCO group (TR-10)
+PENDING_NEW --> NEW : working order of the group filled (TR-10, D-77)
+PENDING_NEW --> REJECTED : free balance or margin too low when placed\n(INSUFFICIENT_BALANCE)
+PENDING_NEW --> CANCELED : group cancelled, or a leg rejected
+
+NEW --> FILLED : executed in full, or a conditional order\ntriggered and placed its order (TR-20)
+PARTIALLY_FILLED --> FILLED : rest executed, or quote amount spent
+NEW --> REJECTED : conditional order refused at the trigger\n(MARGIN_INSUFFICIENT, MAX_POSITION_AT_LEVERAGE, MARK_STALE)
+Open --> EXPIRED : not fillable under its time in force (IOC, FOK, GTX,\nLIMIT_MAKER, GTD), OCO partner executed, isolated\nmargin short at the fill, or nothing left to close
+Open --> CANCELED : cancelled by the Trader, pair disabled (UC-45),\nliquidation, reduce-only with nothing to reduce
+
+FILLED --> [*]
+EXPIRED --> [*]
+CANCELED --> [*]
+REJECTED --> [*]
+@enduml
