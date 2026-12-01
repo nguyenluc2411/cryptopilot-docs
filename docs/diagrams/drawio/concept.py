@@ -32,7 +32,9 @@ ENT = {
     "Subscription Package": "subscription_package", "Subscription Order": "subscription_order",
     "Subscription": "user_subscription", "AI Conversation": "ai_conversation", "AI Message": "ai_message",
     "Forum Post": "forum_post", "Comment": "forum_comment", "Post Media": "post_media",
-    "Violation Report": "post_report", "News Source": "news_source", "News Article": "news_article",
+    "Violation Report": "post_report", "Engagement": "engagement", "News Source": "news_source",
+    "News Article": "news_article", "Academy Topic": "academy_topic", "Academy Article": "academy_article",
+    "Academy Term": "academy_term",
 }
 
 # (A, mark at A, label, mark at B, B, evidence: (child table, FK column) or junction table)
@@ -54,7 +56,7 @@ REL = [
     ("User Account", "1", "places", "0N", "Demo Order", ("trade_order", "user_id")),
     ("Trading Plan", "01", "is carried out by", "0N", "Demo Order", ("trade_order", "plan_id")),
     ("Demo Order", "1", "executes in", "0N", "Fill", ("order_fill", "order_id")),
-    ("Fill", "0N", "changes", "01", "Futures Position", ("order_fill", "position_id")),
+    ("Fill", "1N", "changes", "01", "Futures Position", ("order_fill", "position_id")),
     ("User Account", "1", "opens", "0N", "Futures Position", ("futures_position", "user_id")),
     ("User Account", "1", "holds", "0N", "Wallet Balance", ("wallet_balance", "user_id")),
     ("Wallet Balance", "1", "is changed by", "0N", "Ledger Entry", "wallet_ledger_entry"),   # same user and coin
@@ -76,9 +78,16 @@ REL = [
     ("Forum Post", "1", "receives", "0N", "Violation Report", ("post_report", "post_id")),
     ("Comment", "01", "receives", "0N", "Violation Report", ("post_report", "comment_id")),
     ("User Account", "1", "files", "0N", "Violation Report", ("post_report", "reporter_id")),
+    ("User Account", "1", "gives", "0N", "Engagement", ("engagement", "user_id")),
+    ("Forum Post", "01", "receives", "0N", "Engagement", ("engagement", "post_id")),
+    ("Comment", "01", "receives", "0N", "Engagement", ("engagement", "comment_id")),
     ("Forum Post", "0N", "is tagged with", "0N", "Coin", "post_coin"),
     ("News Source", "1", "publishes", "0N", "News Article", ("news_article", "source_id")),
     ("News Article", "0N", "mentions", "0N", "Coin", "news_article_coin"),
+    ("Academy Topic", "1", "groups", "0N", "Academy Article", ("academy_article", "topic_id")),
+    ("Academy Article", "01", "explains", "0N", "Academy Term", ("academy_term", "article_id")),
+    ("User Account", "01", "writes", "0N", "Academy Article", ("academy_article", "created_by")),
+    ("User Account", "0N", "has read", "0N", "Academy Article", "academy_progress"),
 ]
 
 ARROW = {"1": "ERmandOne", "01": "ERzeroToOne", "1N": "ERoneToMany", "0N": "ERzeroToMany"}
@@ -86,21 +95,22 @@ BW, BH = 154, 42           # entity box (multiples of the lattice)
 CROSS = 40          # cost of one crossing in lattice steps (one step = 7 px of detour)
 HUB = ("User Account", 238, 70)
 CX, CY = 280, 119          # grid pitch
-COLS, ROWS = 5, 7
+COLS, ROWS = 6, 7
 HUBSLOT = (2, 3)
 
 
 # hand placement by business cluster (column, row); market top left, trading bottom left, community right,
-# billing and AI bottom right. anneal() below is kept to compare: python concept.py --anneal
+# billing and AI bottom right, Academy in the right column. anneal() below is kept to compare: python concept.py --anneal
 POS = {
     "Indicator Snapshot": (0, 0), "Leverage Bracket": (1, 0), "News Source": (4, 1),
     "Candle": (0, 1), "Trading Pair": (1, 1), "Coin": (2, 1), "News Article": (3, 1),
-    "Alert": (0, 2), "Watchlist Item": (1, 2), "Device": (2, 2), "Forum Post": (3, 2), "Post Media": (4, 2),
+    "Alert": (0, 2), "Watchlist Item": (1, 2), "Engagement": (2, 2), "Forum Post": (3, 2), "Post Media": (4, 2),
     "Notification": (0, 3), "Trading Plan": (1, 3), "User Account": (2, 3), "Comment": (3, 3),
-    "Violation Report": (4, 3),
-    "Plan Warning": (0, 4), "Demo Order": (1, 4), "Subscription": (3, 4), "AI Conversation": (4, 4),
+    "Violation Report": (4, 3), "Academy Topic": (5, 3),
+    "Plan Warning": (0, 4), "Demo Order": (1, 4), "Device": (2, 4), "Subscription": (3, 4), "AI Conversation": (4, 4),
+    "Academy Article": (5, 4),
     "Strategy": (0, 5), "Trade Record": (1, 5), "Wallet Balance": (2, 5), "Subscription Order": (3, 5),
-    "AI Message": (4, 5),
+    "AI Message": (4, 5), "Academy Term": (5, 5),
     "Fill": (0, 6), "Futures Position": (1, 6), "Ledger Entry": (2, 6), "Subscription Package": (3, 6),
 }
 
