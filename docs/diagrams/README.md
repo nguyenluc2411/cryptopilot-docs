@@ -7,6 +7,7 @@ hand.
 |---|---|---|
 | `drawio/` | `CryptoPilot_SDD_ERD.drawio` (Figure 2.1 conceptual, Figures 2.2-2.16 logical) | `concept.py`, `erd.py` (steps in `drawio/README_ERD.md`) |
 | `drawio/` | `CryptoPilot_SDD_State_Machines.drawio` (section 4), `CryptoPilot_SDD_Activity.drawio` (section 5) | `python build.py` |
+| `drawio/` | `CryptoPilot_Mindmap_Features.drawio` (Report 7, Figure 1 Mindmap Features; branches follow FE-01 to FE-28) | `python mindmap.py CryptoPilot_Mindmap_Features.drawio` |
 | `drawio/GIAI_THICH_SO_DO.md` | How to read the state machine and activity diagrams | written by hand |
 | `plantuml/` | The section 4 state machines in PlantUML | `python puml.py .` |
 | `state/` | `STM-01` to `STM-10` in Mermaid, taken from the status enums and entity methods of the code | written by hand |
