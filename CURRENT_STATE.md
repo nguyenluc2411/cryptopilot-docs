@@ -908,6 +908,17 @@ Rule: an AI agent never answers an open question by guessing. It implements what
 
 Newest first. One block per working session, format in `CLAUDE.md` section 8.
 
+### 2026-12-07 – T-146 found already on develop, row PARTIAL; second session (cryptopilot-mobile)
+- Result: T-146 needs no code: on mobile `develop` since `1067b3c` (2026-11-26, another team member, merge `c8bec1d`), MSG63 aligned in `4ed5500`; row TODO → PARTIAL (device check of a paused market and cp-screen-review left); no other row changed
+- Summary: on the FE owner's ask to take T-146, the session (`cryptopilot-mobile-40`, run beside `cryptopilot-mobile-58`, which owns T-164…T-166) re-checked the remaining mobile rows on backend `origin/develop` `0631362b`, mobile `7d686d1` and web `e652c61`; cp-api-contract on `GET /api/v1/market/status`, `/topic/market.status` and 503 `TRADING_PAUSED` (MSG63, `market`/`state`/`since`) found the work merged and matching the web (banner, order buttons off, SCR-18 actions, Paused order book with the OKX reference price); a T-146 worktree was made and removed unused
+- Files: docs `CURRENT_STATE.md` (row T-146, this block); no mobile file
+- Tests: `test/features/market_status_test.dart` 11/11 on `7d686d1`; full suite not run in this session (no code changed; the main folder holds the other session's uncommitted T-166 work)
+- BR/UC/NSF covered: D-159, NSF-03, TR-03; MSG63
+- Decisions: none new; the three FE-owner questions of T-146 are answered by the merged code, which follows the web
+- Open questions: for the FE owner — T-146 DONE as merged, or the device check of a paused market first
+- Next: as the "Next task (FE)" line: the push and PRs of T-164…T-166 (other session), then T-092 FCM once Firebase and the final application id exist; T-127 stays set aside
+- Commits: docs `6b66357`, this commit
+
 ### 2026-12-07 – Review of the mobile code against the backend and the web; T-164…T-166 coded, not pushed; T-154 DONE (cryptopilot-mobile)
 - Result: on the FE owner's ask ("kiểm tra code để đảm bảo đúng logic và đồng bộ với be, web") the whole mobile app was checked against backend `origin/develop` `0631362b` and web `e652c61`: every REST path, STOMP topic and user queue, decoded field, enum value, request body and query name exists on the backend; four logic findings and two web features missing; on the owner's go all fixed or built as T-164, T-165, T-166 (PARTIAL: not pushed, device check postponed); T-154 DONE (PR #18 merged, `7d686d1`); P14 30/36, total 173/216
 - Summary: findings (T-164): the journal list asked `to` = today in UTC while `GET /journal` counts UTC+7 days and takes `to` as the first day not counted, so the default 30 days left out today's trades; Futures order history showed price 0 for MARKET orders; Spot history never showed `statusReason` and showed wire codes; the community edited label read `updatedAt`, which an admin hide and restore moves (backend `759588a6` `editedAt`, web `9eac942`). Web features added: the Profile tab avatar (T-165, web `08d337b`, `9614a41`; `/me/profile-images/upload-signature`, `PUT /me/community-profile` with bio, link and banner sent unchanged) and the Chart screen at the 16 intervals of TR-35 (T-166, web `fc36b2f`; `chart-candles`, the forming candle folded from `/topic/trades` every 250 ms, the page read again every minute; the analysis screens keep BR-08's four). Not built: the web's coin sentiment, influencers aside, CSV exports, depth chart (8b)
