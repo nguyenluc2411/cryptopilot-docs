@@ -932,6 +932,7 @@ Newest first. One block per working session, format in `CLAUDE.md` section 8.
 - Decisions: D-168 (ACCEPTED by team lead in session)
 - Open questions: none
 - Next: review PR #128 then T-159; T-156 stays NEXT
+- To continue (2026-12-15), not decided yet: (1) logo when a pair is turned on within 30 s of adding it: `CoinDescriptionJob.onPairMarketEnabled` replaces the pending run scheduled at the addition, so the logo comes 30 s after turning on; candidate fix: keep the pending run when it is sooner (changes the job's batching, ask the team lead first). (2) Local stack left as: backend running from worktree `wt/t-159` (T-159 code), web on 5173; local DB pairs added for the measurement — ACTIVE: DOTUSDT, NEARUSDT, APTUSDT, OPUSDT, INJUSDT, SUIUSDT; INACTIVE: ATOMUSDT, PEPEUSDT, SHIBUSDT, 1000PEPEUSDT; set back to INACTIVE if not wanted for the demo. (3) A `coin` row `币安人生` exists (created 03:52 local, before the failed add at 03:54, no pair); origin not investigated. (4) Demo tip: add a pair, wait ~30 s, then turn it on; reload user pages opened before.
 - Commits: 0e448805 perf(market): fetch an added pair's candles and logo before enabling
 
 ### 2026-12-14 – T-158 Coin logos of new pairs; quiet pairs not paused as lost – BE1
