@@ -758,7 +758,7 @@ Plan and estimates: `docs/design/paper-trading-plan.md`, section 17. Owner to be
 | T-155 | Web: share button, chart capture, prefilled post editor, plan card with its outcome | BE1 | T-154, T-065, T-041 | D-165 (5), HD-01, SCR-24…27 | "Share to community" on the plan detail page (any status but DRAFT) and on a journal trade that has a plan; the plan chart with its entry, stop and target lines is captured with `takeScreenshot()` and uploaded as the post's image through the signed flow (if it fails, the post can still be sent); the editor opens with title, content template, coin, market and sentiment filled; the card on feed and post detail shows the snapshot and the outcome label (e.g. "Take profit +2.10R"), the widened-stop and shared-when badges, and links to nothing private; light and dark themes, vi/en; tests for the editor prefill, the card states and the MSG66 refusal | **DONE** 2026-12-13 on web `feature/T-155-share-plan-post` (web PR #12 into develop, opened 2026-12-13: `e407e7e`, `4c9dd6e`, `65213bf`); `npm run check` green, 1278/1278. A failed chart upload is removed with one click and the post then goes without it |
 | T-156 | Shared-plan record on the member page (API) | BE1 | T-154 | D-165 (3)(6), HD-01 | `GET` of a member's profile (or a sub-resource) returns the counts of shared plans: total, closed, take profit, stop loss, other closes, and the average realized R of the closed ones, read from the outcome API; posts that are HIDDEN or DELETED are not counted; tests for each count | **NEXT** 2026-12-13 (BE1) |
 | T-157 | Web: shared-plan record on the member page | BE1 | T-156, T-155 | D-165, HD-01 | The member page shows the record of T-156 and a list of the member's plan posts with their outcome labels | TODO |
-| T-158 | Fix: coin logos of new and re-enabled pairs; quiet pairs not paused as lost | BE1 | — | SRS 3.1.5, UC-45, NSF-03; D-166, D-167 | A coin Binance lists gets its name and logo from Binance's asset list on the run after its pair is enabled (CoinPaprika for the rest); a pair brought into service retries the coins put aside; a connection pinged by the exchange is not named in `silentSymbols` | **DONE** 2026-12-14 (local, branch `fix/coin-logo-on-enable`, not pushed) |
+| T-158 | Fix: coin logos of new and re-enabled pairs; quiet pairs not paused as lost | BE1 | — | SRS 3.1.5, UC-45, NSF-03; D-166, D-167 | A coin Binance lists gets its name and logo from Binance's asset list on the run after its pair is enabled (CoinPaprika for the rest); a pair brought into service retries the coins put aside; a connection pinged by the exchange is not named in `silentSymbols` | **DONE** 2026-12-14, in review in **PR #128** (`fix/coin-logo-on-enable` `3b6677c`) |
 
 ---
 
@@ -929,7 +929,7 @@ Newest first. One block per working session, format in `CLAUDE.md` section 8.
 - BR/UC/NSF covered: SRS 3.1.5, UC-45, NSF-03
 - Decisions: D-166, D-167 (ACCEPTED by team lead in session)
 - Open questions: none
-- Next: review and push `fix/coin-logo-on-enable`; T-156 stays NEXT
+- Next: review and merge PR #128 (pushed 2026-12-14); T-156 stays NEXT
 - Commits: 2f04367a fix(market): keep a pinged stream connection out of the lost pairs; 3b6677c2 feat(market): name coins from Binance's asset list before CoinPaprika
 
 ### 2026-12-13 (4) – T-154 / T-155 follow-up and push – BE1
