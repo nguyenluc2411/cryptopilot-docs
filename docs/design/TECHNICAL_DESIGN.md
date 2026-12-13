@@ -295,7 +295,7 @@ backend/
     │   │   │   ├── calculator/    IndicatorEngine, SwingDetector, SetupScoreCalculator
     │   │   │   ├── client/        BinanceRestClient, BinanceStreamShard
     │   │   │   ├── job/           SymbolSyncJob, StreamSupervisor, FuturesMetricsJob, SnapshotJob, BackfillListener, IndicatorWorker
-    │   │   │   └── event/         PriceTick, CandleClosed, IndicatorsComputed, PairMarketEnabled, GapDetected
+    │   │   │   └── event/         PriceTick, CandleClosed, IndicatorsComputed, PairMarketEnabled, PairRegistered, GapDetected
     │   │   │
     │   │   ├── watchlist/                            # watchlist, alerts, alert engine
     │   │   │   ├── controller/    WatchlistController, AlertController
@@ -1382,7 +1382,7 @@ Completion advisor (PR #113, `e8e58555`; ADR-010, TR-32): Spring Modulith 2.1.1 
 | Function | Mechanism | Schedule / trigger | Idempotency |
 |---|---|---|---|
 | NSF-01 Symbol sync | `@Scheduled` `market.job.SymbolSyncJob` | 00:05 UTC daily + `ApplicationReadyEvent` | Upsert |
-| NSF-02 Backfill | `market.job.CandleBackfillJob` (TaskScheduler); plain `@EventListener` on `SymbolsSynchronised`, `GapDetected`, `MarketStreamReconnected` (the publication registry is not switched on) | After each sync, hourly `0 1 * * * *`, gap, reconnection, and a market just turned on (`PairMarketEnabled`, after commit, D-133) | ON CONFLICT DO NOTHING |
+| NSF-02 Backfill | `market.job.CandleBackfillJob` (TaskScheduler); plain `@EventListener` on `SymbolsSynchronised`, `GapDetected`, `MarketStreamReconnected` (the publication registry is not switched on) | After each sync, hourly `0 1 * * * *`, gap, reconnection, a market just turned on (`PairMarketEnabled`, after commit, D-133), and the markets of a pair just added (`PairRegistered`, after commit, D-168; the coin description run is scheduled too) | ON CONFLICT DO NOTHING |
 | NSF-03 Streams | `market.job.MarketStreamSupervisor` (JDK `WebSocket` per shard; `ClosedCandlePipeline` partitions on virtual threads); `MarketSnapshotJob`. API health (D-132) reads a market's feed as stale when its latest candle closed longer ago than the shortest stored timeframe (15m) plus `cryptopilot.admin.system-health.feed-grace` (2m by default) | Continuous; pairs re-read every 5 min, after each sync and after a market is turned on (`PairMarketEnabled`, D-133); snapshots every minute | ON CONFLICT DO NOTHING |
 | NSF-04 Futures metrics | `@Scheduled` | Every 5 min; funding after each settlement | PK upsert |
 | NSF-05 Indicators | Queue consumer (virtual thread) | `CandleClosed` | PK upsert |
