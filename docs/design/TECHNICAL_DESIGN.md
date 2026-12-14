@@ -1199,6 +1199,17 @@ Over the two trades:
 
 Setup score drop: 72 → 55 is a drop of 17 ≥ 15, so warn; 72 → 58 is 14, so no warning.
 
+**Performance insights (D-169, T-160).** `GET /api/v1/journal/performance/insights` reads the same filtered trades and the same R as the dashboard. Per trade, with `gross_r = realized_pnl / risk` (fees and funding left out, they are leaks of their own):
+```
+late_r     = max(entry_deviation_r, 0)                         cost late_r × risk
+beyond_r   = max(−gross_r − 1 − late_r, 0)   when gross_r < −1  cost beyond_r × risk
+giveback_r = max(MFE_R − gross_r, 0)         when close_reason = MANUAL
+off plan   = no stop loss OR stop_widened OR entry_deviation_r ≥ ENTRY_DEVIATION_CONFIRM_R (> 0) OR close_reason = MANUAL
+```
+Groups (all, as planned, off plan, each breach): trades, wins, losses, win rate, net, trades with R, expectancy R, risk and net of the trades with R. Lessons (group ≥ `PERFORMANCE_LESSON_MIN_TRADES`): for STOP_WIDENED, LATE_ENTRY, MANUAL_CLOSE, cost = baseline_R × Σrisk − Σnet, baseline = as-planned expectancy when ≥ min trades have R, else 0R; NO_STOP_LOSS cost = −net when negative; LOSS_BEYOND_STOP cost = the leak. Ranked by cost. Verdict: enough trades when trades ≥ `PERFORMANCE_MIN_TRADES`. Plan gate: FREE gets the verdict and the first lesson.
+
+Worked example (the repository test): LONG 1 at 100, stop 95 (risk 5). Stop widened to 90 and hit at −10: gross −2R, beyond 1R = 5. Filled at 101 for a plan at 100 (deviation 0.2R, risk 5), stopped at −6: gross −1.2R, beyond −(−1.2) − 1 − 0.2 = 0, late cost 0.2R = 1. Closed by hand at +3 after a high of 110: MFE 2R, gross 0.6R, giveback 1.4R = 7.
+
 References: Tharp, V. K., *Trade Your Way to Financial Freedom* (2nd ed.): R-multiples and expectancy. Sweeney, J. (1996), *Maximum Adverse Excursion*: MAE/MFE. Harris, L. (2003), ch. 6 (liquidity suppliers pay less than liquidity demanders). Binance FAQ, "Binance Futures Fee Structure & Fee Calculations" (maker and taker by whether the order added or took liquidity).
 
 ### 7.9 Alert engine (NSF-06, BR-18..20)
