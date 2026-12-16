@@ -1297,6 +1297,21 @@ AI quota: `COUNT(ai_message WHERE sender_role = USER AND status IN (PENDING, COM
 4. Backend stores the ASSISTANT message COMPLETED and marks the question COMPLETED (quota consumed); on failure both are FAILED (no quota), MSG31.
 5. The system prompt enforces BR-51 (explain, never instruct to buy/sell, include disclaimer); a server-side check appends the disclaimer if missing.
 
+**Performance insights, part 2 (D-169 (1)(3), D-172, T-161).** For PRO and PREMIUM the insights add three blocks, all from the same filtered trades; FREE gets them as `null`.
+- `previous`: the verdict of the period of the same length that ends where the asked period starts (`from − (to − from)` to `from`), same filters; `null` when the period has no `from`.
+- `afterLoss`: a trade is entered soon after a loss when one of the Trader's closed losing trades (net P/L < 0, any market or source, not `excluded_from_stats`) exited in `(entry_time − PERFORMANCE_AFTER_LOSS_MINUTES, entry_time]`. Its group and the other trades' group (same figures as the other groups), the mean `risk` of each, and `riskRatio` = mean after / mean otherwise (scale 8, HALF_UP; `null` when either is missing or the second is 0). The group gives the lesson `AFTER_LOSS`, measured against the baseline like STOP_WIDENED.
+- `edges`: four lists of groups, each value in its natural order and a trade without the value left out: setup score at plan in bands 0–39, 40–59, 60–79, 80–100 (lower bound included); direction; analysis timeframe in the order 15m, 1h, 4h, 1d; hour of entry in UTC+7 in blocks of four hours (`00-04` … `20-24`).
+- `GET /api/v1/journal?lesson=<code>` lists the closed trades a lesson counts, read as the insights read them: the period on `exit_time`, the source SIMULATED unless given, the latest exit first; NO_STOP_LOSS = no stop; STOP_WIDENED, LATE_ENTRY, MANUAL_CLOSE and AFTER_LOSS = the breach and a risk; LOSS_BEYOND_STOP = `beyond_r > 0`; an OPEN status matches nothing.
+- V85 seeds `PERFORMANCE_AFTER_LOSS_MINUTES` 60 (5…1440).
+
+**AI review of the performance (D-169 (5), T-163).** `GET|POST /api/v1/ai/performance-review` with the SCR-23 filters and `language` (vi|en), `AI_PERFORMANCE_CONTEXT` only (MSG29).
+- The figures come from `JournalApi.performanceReviewFacts` (the insights over the same filters, every block whatever the plan) and leave as aggregates only, each under a stable code: `TRADES`, `WIN_RATE_PCT`, `EXPECTANCY_R`, `NET_PNL`, `LEAK_*_AMOUNT`, `FEES`, `FUNDING`, `AS_PLANNED_*`, `OFF_PLAN_*`, `BREACH_<breach>_*`, `LESSON_<code>_TRADES|_AMOUNT|_R` (at most 60; R and amounts to 2 decimals, rates as percent). No trade, pair, note or id (BR-51).
+- Cache: table `ai_performance_review` (V84). A COMPLETED row with the same user, filter key (each filter, defaults spelled out), language and trade count is returned with `cached: true` and costs nothing; `GET` returns only that (204 otherwise).
+- Otherwise, as a chat question: under the user's `ai-question` lock the quota is checked (`countQuotaUsesSince` now counts pending/completed questions **plus** pending/completed reviews) and a PENDING row stored; `AiServiceClient.reviewPerformance` → `POST /v1/performance/review` outside any transaction (model and temperature from the active `ai_configuration`, instructions from `prompts/performance-review.txt`, `max(cryptopilot.ai.review.max-output-tokens, config max)` tokens, 60 s budget); COMPLETED or FAILED after. Failure → MSG31 (`AI_REVIEW_UNAVAILABLE`), no quota; no closed trade → MSG43 (`AI_REVIEW_NO_TRADES`).
+- AI Service route: zod request (`facts` keyed by `^[A-Z][A-Z0-9_]{1,63}$`), chat provider chain (OpenRouter → Gemini), JSON answer `{summary, strengths[≤3], weaknesses[≤3], actions[1..3]}` with `evidence` codes; codes not sent are removed, a point left without one is dropped, no grounded action → `LLM_BAD_RESPONSE`. The backend repeats the same grounding.
+- The response carries the active disclaimer and the new quota; the web card links "ask more" to the MY_TRADING chat.
+- Not yet: the admin AI usage metrics (SCR-41) still count chat questions only.
+
 ### 7.15 Refresh token rotation (5.3)
 
 ```

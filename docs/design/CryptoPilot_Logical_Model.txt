@@ -411,6 +411,19 @@ erDiagram
     varchar message_status "PENDING, COMPLETED, FAILED"
     timestamp created_at
   }
+  AI_PERFORMANCE_REVIEW {
+    uuid review_id PK
+    uuid user_id FK
+    varchar filter_key "the SCR-23 filters, defaults spelled out (V84, D-169)"
+    varchar review_language "vi, en"
+    bigint trades "closed trades it is about; the cache key with the filters"
+    varchar review_status "PENDING, COMPLETED, FAILED; pending and completed count against the AI quota"
+    jsonb review "summary, strengths, weaknesses, actions with evidence codes"
+    varchar model_name
+    int input_tokens
+    int output_tokens
+    timestamp created_at
+  }
   AI_CONFIGURATION {
     uuid config_id PK
     uuid updated_by FK "Admin"
@@ -652,6 +665,7 @@ erDiagram
   USER ||--o{ EQUITY_SNAPSHOT : "valued daily"
 
   USER ||--o{ AI_CONVERSATION : starts
+  USER ||--o{ AI_PERFORMANCE_REVIEW : asks
   CRYPTO_PAIR |o--o{ AI_CONVERSATION : "context of"
   AI_CONVERSATION ||--o{ AI_MESSAGE : contains
   AI_MESSAGE ||--o| AI_MESSAGE : "answered by"
