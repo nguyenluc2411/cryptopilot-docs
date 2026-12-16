@@ -11,7 +11,7 @@ interface MessageResponse { messageCode: string }
 interface SessionResponse {
   accessToken: string;
   accessTokenExpiresAt: string;   // ISO 8601 UTC, now + 15 min
-  refreshToken: string;
+  refreshToken: string | null;    // null on the web cookie transport (D-174): the token is in the cookie
   refreshTokenExpiresAt: string;  // now + 7 d, or 30 d with rememberMe
   role: 'TRADER' | 'ADMIN';
 }
@@ -129,6 +129,11 @@ Response `200`:
 | 403 | `ACCOUNT_NOT_ACTIVE` | MSG10 | LOCKED or BANNED; `messageArgs[0]` = status | Inline |
 | 403 | `EMAIL_NOT_VERIFIED` | MSG11 | Not verified | Inline + resend link |
 
+**Web (D-174):** send header `X-Session-Transport: cookie` and `credentials: 'include'`. Same body, same errors;
+the answer has `refreshToken: null` and `Set-Cookie: cp_refresh=…; Path=/api/v1/auth; Secure; HttpOnly;
+SameSite=Strict`, with `Max-Age` (until `refreshTokenExpiresAt`) only when `rememberMe` is `true`. Do not store
+anything from it but the access token, in memory. See 02-auth "Web: cookie session".
+
 FE notes: a 401 here is **not** "session expired" — do not run the refresh logic on this endpoint.
 Route TRADER → SCR-08, ADMIN → SCR-33. The mobile app registers its FCM token after this (`POST
 /me/devices`).
@@ -151,7 +156,14 @@ Response `200`: `SessionResponse` (same shape as login).
 |---|---|---|---|---|
 | 401 | `SESSION_EXPIRED` | MSG44 | Token unknown, expired, already used (whole session revoked) or revoked | Drop tokens, MSG44, SCR-04 |
 
-FE notes: single-flight (one refresh at a time, see 02-auth). Replace both tokens.
+**Web (D-174):** header `X-Session-Transport: cookie`, `credentials: 'include'`, **no body**. `200` →
+`refreshToken: null`, rotated cookie (`Max-Age` kept for a remembered session). `401` MSG44 when there is no cookie
+or it is not a live session; the answer deletes the cookie (`Max-Age=0`). On page start a `401` only means
+"signed out": show no MSG44. Without the header, a body without `refreshToken` is `400` MSG01 and the cookie is
+**not** read.
+
+FE notes: single-flight (one refresh at a time, see 02-auth), on the web across tabs (Web Locks). Mobile: replace
+both tokens.
 Source: `auth/controller/AuthController.java#L142`; `auth/dto/request/RefreshRequest.java#L17`. Spec: SRS 3.2.3, TD 7.15, D-26.
 
 ---
@@ -171,6 +183,9 @@ Response `204`, no body — always, whether the token was valid or not.
 | Status | `code` | MSG | When |
 |---|---|---|---|
 | 400 | `VALIDATION_FAILED` | MSG01 | Missing token |
+
+**Web (D-174):** header `X-Session-Transport: cookie`, `credentials: 'include'`, no body. `204` always, with or
+without a cookie; the answer deletes the cookie. No `fcmToken` on the web.
 
 FE notes: clear local tokens even if the call fails (network). Return to SCR-01.
 Source: `auth/controller/AuthController.java#L189`; `auth/dto/request/LogoutRequest.java#L22`. Spec: SRS 3.2.3, 3.2.5, D-34.

@@ -1332,6 +1332,19 @@ The paths that end sessions and must evict: `FamilyRevoker` (logout, reuse), `Au
 
 **Wrong current password (A-30, resolved 2026-09-24).** `PUT /me/password` counts wrong current passwords in `user_account.failed_password_change_count` (V6), separate from the BR-03 sign-in counter, against the same threshold of five consecutive. The fifth ends every session of the account including the caller's (the answer to that request is still MSG08, 400, D-35; the next request is 401) and restarts the count; the sign-in is not locked, because the guesser holds a session and the owner does not need to be locked out. A successful change or reset restarts the count. The counter commits in its own transaction (`WrongCurrentPasswordRecorder`, `REQUIRES_NEW`), as BR-03's does.
 
+**Web transport: `HttpOnly` cookie (D-174, T-167, T-168; replaces D-109).** The rotation above is the same for both
+clients; only the carrier differs. Mobile sends the refresh token in the JSON body. The web sends the header
+`X-Session-Transport: cookie`, which routes `/auth/login`, `/auth/refresh` and `/auth/logout` to handlers that keep
+the token in the cookie `cp_refresh` (`HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth`) and answer
+`refreshToken: null`. `Max-Age` is set to the token's remaining life only when the session is remembered
+(`IssuedSession.remembered`, read off the token window as `successorWindowOf` does); otherwise the cookie ends
+with the browser. The refresh handler writes a deleting `Set-Cookie` before calling the service and replaces it on
+success, so every refusal also deletes the cookie. CSRF: the cookie is read only behind the header (a custom header
+needs a CORS preflight, refused for unlisted origins) and is `SameSite=Strict`; CORS allows credentials for the
+listed origins. Because every tab shares the cookie, the web serialises refreshes across tabs (Web Locks); two
+parallel refreshes would be a reuse under the rule above. Code: `auth/controller/RefreshTokenCookie`,
+`AuthController` (`*WithCookie`), `auth/config/SessionCookieProperties`, `common/config/CorsConfig`.
+
 ### 7.16 Risk questionnaire v1 (BR-66, BR-67, T-103)
 
 The questionnaire of SCR-07 and onboarding. Version 1 is fixed: the texts, points and bands below live as constants in `user.calculator.RiskQuestionnaire` (no framework, tested on its own) and change only with a new version of this section (Q-26, closed 2026-09-29). It only **suggests** a profile; nothing is saved until the Trader picks a profile, and AGGRESSIVE needs MSG48.

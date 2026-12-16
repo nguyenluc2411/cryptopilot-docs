@@ -9,7 +9,7 @@ the model.
 |---|---|---|
 | Format | JWT, HS256 (RFC 7519) | Opaque 256-bit random string (URL-safe) |
 | Lifetime | 15 minutes | 7 days; 30 days with `rememberMe: true` |
-| Sent as | `Authorization: Bearer <token>` (RFC 6750) | JSON body of `/auth/refresh` and `/auth/logout` only |
+| Sent as | `Authorization: Bearer <token>` (RFC 6750) | **Web:** `HttpOnly` cookie `cp_refresh`, set and read by the backend only (D-174, T-167). **Mobile:** JSON body of `/auth/refresh` and `/auth/logout` |
 | Expiry given in | `accessTokenExpiresAt` (ISO 8601 UTC) | `refreshTokenExpiresAt` (ISO 8601 UTC) |
 | Rotation | New one on each refresh | **Single use.** Each refresh returns a new one and retires the old |
 | Claims you may read | `sub` (user id, UUID), `role` (`TRADER`/`ADMIN`), `sid` (session id), `exp`, `iat`, `iss`, `jti` | — |
@@ -36,12 +36,89 @@ Spec: SRS 3.2.3, TD 5.3, TD 7.15, D-26, D-33.
 
 | Client | Access token | Refresh token |
 |---|---|---|
-| Web | Memory only (a module variable or React state), never `localStorage` | The backend has no cookie flow; it must live in JS. Prefer `sessionStorage` when `rememberMe` is false, `localStorage` only when true. Never log it. Clear both on logout and on any 401 from `/auth/refresh` |
-| Mobile | Memory | `flutter_secure_storage` (Keychain / Keystore). T-088 "refresh works after app restart" depends on this |
+| Web | Memory only (a module variable or React state), never `localStorage` or `sessionStorage` | **Not stored by the web at all** (D-174, replaces D-109). The backend keeps it in the `HttpOnly` cookie `cp_refresh`; script cannot read it, and the body's `refreshToken` is `null`. See "Web: cookie session" below |
+| Mobile | Memory | `flutter_secure_storage` (Keychain / Keystore). T-088 "refresh works after app restart" depends on this. Mobile keeps the JSON-body flow, unchanged |
 
-Because the refresh token is readable by script on the web, an XSS bug can steal a session. Keep a
-strict Content-Security-Policy and avoid `dangerouslySetInnerHTML`. Moving the refresh token to an
-`HttpOnly` cookie needs a backend change; it is not planned.
+An XSS bug can still use the access token while the page is open (at most 15 minutes per token), but it can no
+longer carry the session away: the refresh token never reaches script. Keep a strict Content-Security-Policy and
+avoid `dangerouslySetInnerHTML`.
+
+## Web: cookie session (D-174, backend T-167, web T-168)
+
+**Status:** backend done on `feature/T-167-refresh-cookie` (not merged yet). The web change is T-168.
+
+### The switch: one request header
+
+Send `X-Session-Transport: cookie` on `POST /auth/login`, `/auth/refresh` and `/auth/logout`, and send these three
+calls with `credentials: 'include'` (fetch) / `withCredentials: true` (axios). Without the header the endpoints
+behave exactly as before (the mobile flow). The header is also the forgery guard: the backend reads the cookie
+**only** when the header is there, and a page on another site cannot send a custom header without a CORS preflight
+that the backend refuses.
+
+| Call | Web sends | Backend answers |
+|---|---|---|
+| `POST /auth/login` | header + JSON `{ email, password, rememberMe }` | `200 SessionResponse` with `refreshToken: null`; `Set-Cookie: cp_refresh=…` |
+| `POST /auth/refresh` | header only, **no body** (the cookie goes by itself) | `200 SessionResponse` with `refreshToken: null`; new `Set-Cookie` (rotated) |
+| `POST /auth/refresh` refused | — | `401 SESSION_EXPIRED` MSG44, and `Set-Cookie` that deletes the cookie (`Max-Age=0`) |
+| `POST /auth/logout` | header only, no body | `204`, always; `Set-Cookie` that deletes the cookie |
+
+The cookie: `cp_refresh`, `HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth`.
+
+- **Remember me ticked:** `Max-Age` = until `refreshTokenExpiresAt` (30 days, renewed at every refresh). The
+  session survives closing the browser.
+- **Not ticked:** no `Max-Age`, a browser-session cookie. Closing the browser ends it (a reload does not).
+- `Path=/api/v1/auth`: the cookie never goes with other API calls or the WebSocket; those keep
+  `Authorization: Bearer <access token>`.
+
+### Start-up (page load, new tab, reopened browser)
+
+The web can no longer tell from storage whether a session exists. On start, call `POST /auth/refresh` once (with the
+header). `200` → signed in (access token in memory, `role` from the body). `401` → signed out, show the public
+pages; **this 401 is normal, do not show MSG44** for it. Show MSG44 only when a session that was running ends.
+
+The signed-in email is not in `SessionResponse` (a sign-in response is not a profile). A Trader reads it from
+`GET /me/profile`. An Admin has no profile endpoint; if the header needs the email after a reopen, keep only the
+email (not a credential) in `localStorage` when Remember me is ticked, `sessionStorage` otherwise.
+
+### Several tabs: one refresh at a time across tabs
+
+Every tab of the site shares the one cookie. If two tabs refresh at the same moment, both send the same token; the
+first rotates it, the second presents a token that is already used, which the backend treats as theft and revokes
+the whole session (TD 7.15) — both tabs are signed out. So serialise refreshes across tabs with the Web Locks API
+(supported by every current browser). After the lock, the browser already holds the rotated cookie, so the waiting
+tab simply refreshes with the new one; no token has to be passed between tabs.
+
+```ts
+let inTab: Promise<Session> | null = null;           // one refresh per tab (as today)
+
+export function refreshOnce(): Promise<Session> {
+  inTab ??= navigator.locks
+    .request('cp-auth-refresh', () =>                 // one refresh across all tabs
+      fetch(`${api}/auth/refresh`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'X-Session-Transport': 'cookie' },
+      }).then(toSessionOr401))
+    .finally(() => { inTab = null; });
+  return inTab;
+}
+```
+
+Signing out in one tab: post a message on a `BroadcastChannel('cp-auth')` so the other tabs drop their access token
+and go to SCR-01 (their next refresh would answer 401 anyway).
+
+### What the web removes
+
+- `sessionStorage` / `localStorage` of `refreshToken` and `refreshTokenExpiresAt` (D-109's store). Clear the old
+  key once on start so a token saved by the previous version does not stay on the device.
+- Sending `refreshToken` in any body.
+
+### Local development
+
+The cookie works across `http://localhost:5173` → `http://localhost:8080` because both are the same *site*: use
+`localhost` for both, not `localhost` for one and `127.0.0.1` for the other. The dev profile already allows
+`http://localhost:*` with credentials. Chrome, Edge and Firefox keep a `Secure` cookie on `http://localhost`. On
+staging the web and `/api` share one origin (Caddy), so there is no CORS at all.
 
 ## Flows
 
@@ -64,7 +141,7 @@ sequenceDiagram
     C->>A: GET /me/profile with Bearer access token
     A-->>C: 200
     Note over C: about 60 s before accessTokenExpiresAt, or on any 401
-    C->>A: POST /auth/refresh with refreshToken
+    C->>A: POST /auth/refresh (web: cookie + X-Session-Transport, mobile: refreshToken in body)
     alt live session
         A-->>C: 200 new pair, replace both
     else reused, expired or revoked
@@ -72,7 +149,7 @@ sequenceDiagram
         C->>U: MSG44 dialog, go to SCR-04
     end
     U->>C: Log out
-    C->>A: POST /auth/logout with refreshToken and optional fcmToken
+    C->>A: POST /auth/logout (web: cookie + header, mobile: refreshToken and optional fcmToken)
     A-->>C: 204 always
     C->>C: drop tokens, go to SCR-01
 ```
@@ -81,7 +158,8 @@ sequenceDiagram
 
 Several requests can fail with 401 at the same moment. Run **one** refresh at a time and queue the
 others behind it, then replay them with the new access token. Two parallel refreshes with the same
-token make the second one a reuse, which revokes the session.
+token make the second one a reuse, which revokes the session. On the web this must hold **across tabs**
+too: see "Several tabs" above. Mobile (one app instance):
 
 ```ts
 let refreshing: Promise<Session> | null = null;

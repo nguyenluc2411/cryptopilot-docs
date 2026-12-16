@@ -2,6 +2,20 @@
 
 Newest first. Each entry names the `develop` SHA the guide was synced to.
 
+## 2026-12-16 — T-167 refresh token in an HttpOnly cookie (branch `feature/T-167-refresh-cookie`, not merged)
+
+**Web — sign-in, session restore, sign-out (`02-auth.md` "Web: cookie session", `modules/auth.md`); web task T-168:**
+
+- D-174 replaces D-109: the web no longer stores the refresh token. With header `X-Session-Transport: cookie` and
+  `credentials: 'include'`, `/auth/login`, `/auth/refresh` and `/auth/logout` keep it in the `HttpOnly` cookie
+  `cp_refresh` (`Secure; SameSite=Strict; Path=/api/v1/auth`) and answer `refreshToken: null`.
+- Remember me ticked → the cookie lasts until `refreshTokenExpiresAt` (30 days), so closing the browser keeps the
+  session; not ticked → a browser-session cookie.
+- Page start: `POST /auth/refresh` with the header; `401` just means signed out (no MSG44).
+- Refreshes must be serialised **across tabs** (Web Locks `cp-auth-refresh`), or two tabs refreshing together
+  revoke the session.
+- Mobile: no change (JSON-body flow).
+
 ## 2026-11-06 — PR #95 merged (`develop` `25ba960`)
 
 **Web — SCR-20, SCR-21, SCR-23 (`modules/planned.md`, `02-auth.md`):**
