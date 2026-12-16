@@ -75,6 +75,8 @@ The cookie: `cp_refresh`, `HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth`
 The web can no longer tell from storage whether a session exists. On start, call `POST /auth/refresh` once (with the
 header). `200` → signed in (access token in memory, `role` from the body). `401` → signed out, show the public
 pages; **this 401 is normal, do not show MSG44** for it. Show MSG44 only when a session that was running ends.
+The landing page (SCR-01) is guest-only like SCR-02…06: a session restored there goes to its home
+(Trader SCR-08, Admin SCR-33), otherwise a new tab shows the guest page of a signed-in user.
 
 The signed-in email is not in `SessionResponse` (a sign-in response is not a profile). A Trader reads it from
 `GET /me/profile`. An Admin has no profile endpoint; if the header needs the email after a reopen, keep only the
