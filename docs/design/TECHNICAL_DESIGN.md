@@ -1338,11 +1338,15 @@ clients; only the carrier differs. Mobile sends the refresh token in the JSON bo
 the token in the cookie `cp_refresh` (`HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth`) and answer
 `refreshToken: null`. `Max-Age` is set to the token's remaining life only when the session is remembered
 (`IssuedSession.remembered`, read off the token window as `successorWindowOf` does); otherwise the cookie ends
-with the browser. The refresh handler writes a deleting `Set-Cookie` before calling the service and replaces it on
-success, so every refusal also deletes the cookie. CSRF: the cookie is read only behind the header (a custom header
+with the browser. The refresh handler deletes the cookie only when the session is refused (MSG44); a server error
+leaves it. Sign-out deletes it before calling the service. **Grace period (D-175):** `AuthService.refreshFromCookie`
+also exchanges a token retired less than 10 s ago while its family still holds an unused token, and retires that one
+(a page reloaded during its refresh never stored the new cookie). From 10 s on it is a reuse under the rule above; an
+ended session is never reopened; the JSON-body refresh has no grace period. The cookie refreshes of one account are
+serialised by `UserLock`. CSRF: the cookie is read only behind the header (a custom header
 needs a CORS preflight, refused for unlisted origins) and is `SameSite=Strict`; CORS allows credentials for the
 listed origins. Because every tab shares the cookie, the web serialises refreshes across tabs (Web Locks); two
-parallel refreshes would be a reuse under the rule above. Code: `auth/controller/RefreshTokenCookie`,
+parallel refreshes would otherwise compete for one token. Sign-in and sign-out take the same lock, for the call only. Code: `auth/controller/RefreshTokenCookie`,
 `AuthController` (`*WithCookie`), `auth/config/SessionCookieProperties`, `common/config/CorsConfig`.
 
 ### 7.16 Risk questionnaire v1 (BR-66, BR-67, T-103)

@@ -158,7 +158,8 @@ Response `200`: `SessionResponse` (same shape as login).
 
 **Web (D-174):** header `X-Session-Transport: cookie`, `credentials: 'include'`, **no body**. `200` →
 `refreshToken: null`, rotated cookie (`Max-Age` kept for a remembered session). `401` MSG44 when there is no cookie
-or it is not a live session; the answer deletes the cookie (`Max-Age=0`). On page start a `401` only means
+or it is not a live session; the answer deletes the cookie (`Max-Age=0`). A cookie retired less than 10 s ago is still
+exchanged while the session is alive (D-175). On page start a `401` only means
 "signed out": show no MSG44. Without the header, a body without `refreshToken` is `400` MSG01 and the cookie is
 **not** read.
 

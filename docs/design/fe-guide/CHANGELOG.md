@@ -2,6 +2,16 @@
 
 Newest first. Each entry names the `develop` SHA the guide was synced to.
 
+## 2026-12-20 — T-167 review fixes, D-175 (branch `feature/T-167-refresh-cookie`, not merged)
+
+**Web:**
+
+- `POST /auth/refresh` with the cookie: a cookie retired less than 10 s ago still answers `200` while the session is
+  alive, so reloading the page during a refresh no longer signs the user out. Keep the Web Locks.
+- The cookie is deleted only by a `401` MSG44, no longer by a `5xx`: retry later.
+- Take the same lock for sign-in and sign-out, around the request only.
+- Mobile: no change, a used token still ends the session at once.
+
 ## 2026-12-16 — T-167 refresh token in an HttpOnly cookie (branch `feature/T-167-refresh-cookie`, not merged)
 
 **Web — sign-in, session restore, sign-out (`02-auth.md` "Web: cookie session", `modules/auth.md`); web task T-168:**
