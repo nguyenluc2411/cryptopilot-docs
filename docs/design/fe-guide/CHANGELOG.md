@@ -10,6 +10,7 @@ Newest first. Each entry names the `develop` SHA the guide was synced to.
   alive, so reloading the page during a refresh no longer signs the user out. Keep the Web Locks.
 - The cookie is deleted only by a `401` MSG44, no longer by a `5xx`: retry later.
 - Take the same lock for sign-in and sign-out, around the request only.
+- Keep a sign-out that failed (network, 429, 5xx) and send it again on the next page start; until then do not refresh.
 - Mobile: no change, a used token still ends the session at once.
 
 ## 2026-12-16 — T-167 refresh token in an HttpOnly cookie (branch `feature/T-167-refresh-cookie`, not merged)
